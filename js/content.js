@@ -1044,7 +1044,8 @@
       'dobri-drony': [['Вхід','Sign in'],['Стрічка повідомлень','Message feed'],['Огляд тональності','Sentiment overview']],
       kagamiid: [['Пошук','Search'],['Пошукові запити','Search queries']],
       'moon-attacks': [['Робочий інтерфейс','Workspace']],
-      thundertrace: [['Пошук і результати','Search and results'],['Огляд результатів','Results overview']]
+      thundertrace: [['Пошук і результати','Search and results'],['Огляд результатів','Results overview']],
+      fbparser: [['Новий аналіз профілю','New profile analysis'],['Пошук зв’язку','Relationship finder']]
     };
     const en = LANG() === 'en';
     const screenLabel = i => (screenNames[slug]?.[i] || ['Інтерфейс','Interface'])[en ? 1 : 0];

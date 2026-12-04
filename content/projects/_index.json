@@ -1,5 +1,93 @@
 [
   {
+    "name": "FBParser",
+    "subtitle_uk": "Локальна OSINT-лабораторія для аналізу публічних профілів Facebook",
+    "subtitle_en": "Local OSINT workbench for analysing public Facebook profiles",
+    "tag": "OSINT · SOCMINT · Link Analysis",
+    "year": 2026,
+    "lang": "Python · FastAPI · Playwright · SQLite · Vanilla JS",
+    "license": "MIT",
+    "live_url": "",
+    "repo_url": "https://github.com/SiLiN-ua/FBParser",
+    "cover": "/img/uploads/projects/fbparser-overview.png",
+    "screenshots": [
+      "/img/uploads/projects/fbparser-overview.png",
+      "/img/uploads/projects/fbparser-new-analysis.png",
+      "/img/uploads/projects/fbparser-relationship-finder.png"
+    ],
+    "description_uk": "FBParser — локальна OSINT-лабораторія для роботи з публічними даними Facebook. Інструмент збирає доступні профільні відомості, зв’язки, публікації, коментарі, реакції та структуровані родинні зв’язки, зберігаючи кожне спостереження разом із джерелом і часом збору. Поверх локального графа він формує справи, хронологію, аналітичні висновки та звіти у SPA, HTML, PDF і ZIP.",
+    "description_en": "FBParser is a local OSINT workbench for public Facebook data. It collects available profile details, connections, posts, comments, reactions and structured family relationships while preserving the source and collection time for every observation. Its local graph powers cases, timelines, analytical conclusions and reports in SPA, HTML, PDF and ZIP formats.",
+    "features_uk": [
+      "Збір публічних даних профілю, зв’язків, публікацій, коментарів і реакцій",
+      "Локальний граф спостережень із доказами та прив’язкою до сесії аналізу",
+      "Справи, хронологія та порівняння результатів між сесіями",
+      "Пошук найкоротшого спостережуваного шляху між двома профілями",
+      "Чітке розділення підтверджених фактів та аналітичних гіпотез",
+      "Експорт звітів у SPA, автономний HTML, PDF і ZIP",
+      "Локальне зберігання в SQLite та прив’язка сервера лише до 127.0.0.1"
+    ],
+    "features_en": [
+      "Collection of public profile data, connections, posts, comments and reactions",
+      "Local observation graph with evidence and analysis-session provenance",
+      "Cases, timelines and cross-session result comparison",
+      "Shortest observed path search between two profiles",
+      "Clear separation of confirmed facts and analytical hypotheses",
+      "Reports exported as SPA, standalone HTML, PDF and ZIP",
+      "Local SQLite storage with the server bound to 127.0.0.1 only"
+    ],
+    "order": 1,
+    "published": true,
+    "problem_uk": "Дані одного публічного профілю розкидані між розділами, публікаціями та зв’язками, а без фіксації джерела легко змішати спостереження з припущеннями. FBParser збирає матеріали в локальну доказову модель і залишає гіпотези окремо від фактів.",
+    "problem_en": "A public profile’s data is scattered across sections, posts and connections, and without source provenance observations can easily be confused with assumptions. FBParser collects material into a local evidence model and keeps hypotheses separate from facts.",
+    "for_whom_uk": [
+      "OSINT- та SOCMINT-дослідники",
+      "Розслідувальні журналісти",
+      "Threat intelligence та due diligence аналітики",
+      "Викладачі й дослідники, яким потрібне локальне середовище"
+    ],
+    "for_whom_en": [
+      "OSINT and SOCMINT researchers",
+      "Investigative journalists",
+      "Threat intelligence and due diligence analysts",
+      "Educators and researchers who need a local workspace"
+    ],
+    "how_it_works_uk": [
+      "Вкажіть посилання на публічний профіль Facebook",
+      "Оберіть глибину мережі, ліміти та категорії збору",
+      "Колектори послідовно збирають доступні публічні спостереження",
+      "Кожен вузол і зв’язок зберігається з доказом, часом та сесією аналізу",
+      "Перегляньте справу, хронологію, граф і шляхи між профілями",
+      "Експортуйте результат у HTML, PDF або ZIP"
+    ],
+    "how_it_works_en": [
+      "Enter a public Facebook profile URL",
+      "Choose network depth, limits and collection categories",
+      "Collectors sequentially gather available public observations",
+      "Every node and edge is stored with evidence, time and analysis session",
+      "Review the case, timeline, graph and paths between profiles",
+      "Export the result as HTML, PDF or ZIP"
+    ],
+    "status_uk": "Приватний репозиторій · MIT · активна розробка · локальний запуск",
+    "status_en": "Private repository · MIT · active development · local deployment",
+    "highlights_uk": [
+      "Evidence-first",
+      "Локальна SQLite",
+      "Граф зв’язків",
+      "HTML · PDF · ZIP"
+    ],
+    "highlights_en": [
+      "Evidence-first",
+      "Local SQLite",
+      "Link graph",
+      "HTML · PDF · ZIP"
+    ],
+    "output_uk": "Локальна справа з графом спостережень, хронологією, доказами, аналітичними висновками та звітом для експорту.",
+    "output_en": "A local case containing an observation graph, timeline, evidence, analytical conclusions and an exportable report.",
+    "limitations_uk": "Інструмент працює лише з даними, які Facebook показує власній сесії користувача, і не обходить вхід, CAPTCHA, checkpoint або налаштування приватності. Гіпотези не є підтвердженими фактами та потребують незалежної перевірки. Використання має відповідати законодавству, умовам платформи й етичним нормам OSINT.",
+    "limitations_en": "The tool only processes data Facebook exposes to the user’s own session and does not bypass login, CAPTCHA, checkpoints or privacy settings. Hypotheses are not confirmed facts and require independent verification. Use must comply with applicable law, platform terms and OSINT ethics.",
+    "__slug": "fbparser"
+  },
+  {
     "name": "KagamiID",
     "subtitle_uk": "OSINT-платформа ідентифікації · Every shadow has a name",
     "subtitle_en": "OSINT Identity Lookup Platform · Every shadow has a name",
