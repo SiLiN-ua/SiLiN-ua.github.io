@@ -1,0 +1,86 @@
+{
+  "name": "TGParser",
+  "subtitle_uk": "Локальний колектор Telegram-даних для OSINT-досліджень",
+  "subtitle_en": "Local Telegram data collector for OSINT research",
+  "tag": "OSINT · TELEGRAM · LINK ANALYSIS",
+  "year": 2026,
+  "lang": "Python · FastAPI · PostgreSQL · Telethon · Three.js",
+  "license": "All rights reserved",
+  "live_url": "",
+  "repo_url": "https://github.com/SiLiN-ua/TGParser",
+  "cover": "/img/uploads/projects/tgparser-dashboard.png",
+  "screenshots": [
+    "/img/uploads/projects/tgparser-dashboard.png",
+    "/img/uploads/projects/tgparser-graph-chats.png",
+    "/img/uploads/projects/tgparser-graph-full.png",
+    "/img/uploads/projects/tgparser-graph-messages.png"
+  ],
+  "description_uk": "TGParser — локальний колектор Telegram-даних для OSINT-досліджень. Він збирає повідомлення, медіа та профілі з вибраних чатів і каналів, зберігає історію редагувань, видалень, реакцій і змін профілів у PostgreSQL та дає змогу досліджувати матеріали через локальний веб-інтерфейс і граф зв’язків.",
+  "description_en": "TGParser is a local Telegram data collector for OSINT research. It gathers messages, media and profiles from selected chats and channels, preserves edits, deletions, reactions and profile history in PostgreSQL, and provides a local web interface with relationship-graph exploration.",
+  "features_uk": [
+    "Керування джерелами за @username, t.me-посиланням, інвайтом або chat_id",
+    "Збір нових повідомлень у реальному часі та паралельне завантаження історії",
+    "Окрема черга медіа з дедуплікацією та захистом від переповнення диска",
+    "Історія профілів, аватарів, редагувань, видалень, реакцій і членства",
+    "Пошук повідомлень, перегляд користувачів, медіа, помилок і стану системи",
+    "3D-граф зв’язків «чати → автори → повідомлення» за відповідями й пересиланнями",
+    "Локальні захисні механізми: localhost-only дії, CSRF, Origin-перевірка та аудит"
+  ],
+  "features_en": [
+    "Source management by @username, t.me link, invite or chat_id",
+    "Real-time message collection with parallel historical backfill",
+    "Dedicated media queue with deduplication and disk backpressure",
+    "Profile, avatar, edit, deletion, reaction and membership history",
+    "Message search plus user, media, error and system-status views",
+    "3D relationship graph from chats to authors and messages using replies and forwards",
+    "Local safeguards: localhost-only actions, CSRF, Origin validation and audit logging"
+  ],
+  "order": 2,
+  "published": true,
+  "problem_uk": "Telegram-джерела швидко змінюються: повідомлення редагують і видаляють, профілі перейменовують, а медіа зникають. TGParser створює локальну, керовану дослідником історію спостережень і пов’язує повідомлення, авторів та чати в одному середовищі.",
+  "problem_en": "Telegram sources change quickly: messages are edited or deleted, profiles are renamed and media disappears. TGParser creates a local, researcher-controlled observation history and connects messages, authors and chats in one workspace.",
+  "for_whom_uk": [
+    "OSINT- та SOCMINT-дослідники",
+    "Розслідувальні журналісти",
+    "Аналітики моніторингу інформаційного середовища",
+    "Дослідницькі команди, яким потрібне локальне зберігання"
+  ],
+  "for_whom_en": [
+    "OSINT and SOCMINT researchers",
+    "Investigative journalists",
+    "Information-environment monitoring analysts",
+    "Research teams that need local data storage"
+  ],
+  "how_it_works_uk": [
+    "Підключіть окремий Telegram-акаунт через офіційний Telegram API",
+    "Синхронізуйте доступні діалоги або додайте конкретне джерело",
+    "Оберіть чати й запустіть збір у реальному часі та довантаження історії",
+    "Переглядайте повідомлення, профілі, медіа й технічний стан у локальному UI",
+    "Досліджуйте зв’язки між чатами, авторами та повідомленнями у 3D-графі"
+  ],
+  "how_it_works_en": [
+    "Connect a dedicated Telegram account through the official Telegram API",
+    "Synchronise available dialogs or add a specific source",
+    "Select chats and start real-time collection with historical backfill",
+    "Review messages, profiles, media and system health in the local UI",
+    "Explore relationships among chats, authors and messages in the 3D graph"
+  ],
+  "status_uk": "Публічний репозиторій · активна розробка · локальний запуск · ліцензію не обрано",
+  "status_en": "Public repository · active development · local deployment · no licence selected",
+  "highlights_uk": [
+    "Real-time + history",
+    "PostgreSQL 17",
+    "3D-граф зв’язків",
+    "Local-first"
+  ],
+  "highlights_en": [
+    "Real-time + history",
+    "PostgreSQL 17",
+    "3D relationship graph",
+    "Local-first"
+  ],
+  "output_uk": "Локальна база Telegram-спостережень із повідомленнями, медіа, версіями, профілями та графом зв’язків для подальшої перевірки й аналізу.",
+  "output_en": "A local Telegram observation database containing messages, media, versions, profiles and a relationship graph for further verification and analysis.",
+  "limitations_uk": "Інструмент бачить лише дані, доступні підключеному акаунту через Telegram API. Повний список учасників і автори реакцій можуть бути недоступні без прав адміністратора, а події до початку спостереження неможливо відновити повністю. Збір має відповідати законодавству, умовам Telegram API та принципам мінімізації персональних даних.",
+  "limitations_en": "The tool can only access data available to the connected account through the Telegram API. Full member lists and reaction authors may require administrator rights, and events that happened before monitoring began cannot be fully reconstructed. Collection must comply with applicable law, Telegram API terms and data-minimisation principles."
+}

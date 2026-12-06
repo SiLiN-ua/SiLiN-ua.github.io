@@ -1045,7 +1045,8 @@
       kagamiid: [['Пошук','Search'],['Пошукові запити','Search queries']],
       'moon-attacks': [['Робочий інтерфейс','Workspace']],
       thundertrace: [['Пошук і результати','Search and results'],['Огляд результатів','Results overview']],
-      fbparser: [['Новий аналіз профілю','New profile analysis'],['Пошук зв’язку','Relationship finder']]
+      fbparser: [['Новий аналіз профілю','New profile analysis'],['Пошук зв’язку','Relationship finder']],
+      tgparser: [['Граф чатів','Chat graph'],['Розгорнутий граф','Expanded graph'],['Повідомлення автора','Author messages']]
     };
     const en = LANG() === 'en';
     const screenLabel = i => (screenNames[slug]?.[i] || ['Інтерфейс','Interface'])[en ? 1 : 0];

@@ -1,6 +1,19 @@
 /* Progressive enhancement, isolated from game engines and stored progress. */
 (()=>{'use strict';
  let selected=0;
+ const addTGParserToLab=()=>{
+   document.querySelectorAll('.lab-marquee__group').forEach(group=>{
+     if(group.querySelector('[href="project.html?slug=tgparser"]'))return;
+     const fb=group.querySelector('[href="project.html?slug=fbparser"]');
+     if(!fb)return;
+     const item=document.createElement('a');
+     item.className='lab-marquee__item';
+     item.href='project.html?slug=tgparser';
+     if(group.getAttribute('aria-hidden')==='true')item.tabIndex=-1;
+     item.innerHTML='<img src="img/uploads/projects/tgparser-dashboard.png" alt="" loading="lazy"><span><small>TELEGRAM · LINK ANALYSIS</small><strong>TGParser</strong><em data-i18n="r.lab.card.open">Відкрити проєкт</em></span>';
+     fb.insertAdjacentElement('afterend',item);
+   });
+ };
  const update=()=>{
    const lang=document.documentElement.lang==='en'?'en':'uk';
    const dict=window.__i18nDict?.[lang]||{};
@@ -75,5 +88,5 @@
  const progress=document.createElement('div');progress.className='reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
  let scheduled=false;
  addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`;scheduled=false;});},{passive:true});
- update();
+ addTGParserToLab();update();
 })();
