@@ -35,7 +35,7 @@
     "Export: Word / HTML / PDF / JSON / CSV",
     "Splash with animated 3D Moon on Three.js"
   ],
-  "order": 6,
+  "order": 7,
   "published": true,
   "problem_uk": "Великий потік повідомлень складно зіставляти вручну. MooN Attacks упорядковує події за часом, місцем і типом та допомагає підготувати огляд із джерелами.",
   "problem_en": "A large stream of messages is difficult to correlate manually. MooN Attacks organizes events by time, place and type, and helps prepare a sourced overview.",

@@ -43,7 +43,7 @@
     "OCR: text extraction from Telegram photos",
     "Monitor 1–5 cities simultaneously with filter"
   ],
-  "order": 3,
+  "order": 4,
   "published": true,
   "problem_uk": "Повідомлення про події розподілені між багатьма каналами. UA-War поєднує їх у стрічку, мапу й часову послідовність для подальшого аналізу.",
   "problem_en": "Event reports are scattered across many channels. UA-War organizes them into a feed, map and timeline for further analysis.",

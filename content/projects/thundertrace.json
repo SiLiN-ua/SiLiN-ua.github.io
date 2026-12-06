@@ -34,7 +34,7 @@
     "Add your own custom platforms",
     "Interface languages: EN · UK · RU"
   ],
-  "order": 7,
+  "order": 8,
   "published": true,
   "problem_uk": "Один нікнейм може траплятися на багатьох платформах. ThunderTrace збирає потенційні збіги, щоб дослідник міг порівняти їх і визначити наступні кроки.",
   "problem_en": "A username can appear across many platforms. ThunderTrace collects potential matches so a researcher can compare them and choose the next checks.",

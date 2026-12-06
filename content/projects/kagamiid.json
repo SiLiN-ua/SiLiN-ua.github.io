@@ -28,7 +28,7 @@
     "Google, Bing and DuckDuckGo query generation",
     "JSON, CSV and STIX 2.1 export"
   ],
-  "order": 5,
+  "order": 6,
   "published": true,
   "problem_uk": "Під час пошуку за іменем користувача або ID важливо зберігати вихідний ідентифікатор і бачити напрямки подальшої перевірки. KagamiID поєднує пошук профілів, доступні метадані та пошукові запити.",
   "problem_en": "Username and ID research requires preserving the starting identifier and identifying useful follow-up checks. KagamiID combines profile searches, available metadata and search queries.",

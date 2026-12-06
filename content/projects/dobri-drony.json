@@ -37,7 +37,7 @@
     "City filter for feed and reports",
     "Real-time via WebSockets + EventLet"
   ],
-  "order": 4,
+  "order": 5,
   "published": true,
   "problem_uk": "Для аналізу публічних реакцій потрібні впорядковані повідомлення та часовий контекст. Платформа збирає матеріали й групує їх за містами та тональністю.",
   "problem_en": "Analyzing public reactions requires organized messages and temporal context. The platform collects material and groups it by city and sentiment.",

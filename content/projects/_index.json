@@ -172,7 +172,7 @@
       "Google, Bing and DuckDuckGo query generation",
       "JSON, CSV and STIX 2.1 export"
     ],
-    "order": 4,
+    "order": 6,
     "published": true,
     "problem_uk": "Під час пошуку за іменем користувача або ID важливо зберігати вихідний ідентифікатор і бачити напрямки подальшої перевірки. KagamiID поєднує пошук профілів, доступні метадані та пошукові запити.",
     "problem_en": "Username and ID research requires preserving the starting identifier and identifying useful follow-up checks. KagamiID combines profile searches, available metadata and search queries.",
@@ -259,7 +259,7 @@
       "Export: Word / HTML / PDF / JSON / CSV",
       "Splash with animated 3D Moon on Three.js"
     ],
-    "order": 5,
+    "order": 7,
     "published": true,
     "problem_uk": "Великий потік повідомлень складно зіставляти вручну. MooN Attacks упорядковує події за часом, місцем і типом та допомагає підготувати огляд із джерелами.",
     "problem_en": "A large stream of messages is difficult to correlate manually. MooN Attacks organizes events by time, place and type, and helps prepare a sourced overview.",
@@ -345,7 +345,7 @@
       "Add your own custom platforms",
       "Interface languages: EN · UK · RU"
     ],
-    "order": 6,
+    "order": 8,
     "published": true,
     "problem_uk": "Один нікнейм може траплятися на багатьох платформах. ThunderTrace збирає потенційні збіги, щоб дослідник міг порівняти їх і визначити наступні кроки.",
     "problem_en": "A username can appear across many platforms. ThunderTrace collects potential matches so a researcher can compare them and choose the next checks.",
@@ -442,7 +442,7 @@
       "OCR: text extraction from Telegram photos",
       "Monitor 1–5 cities simultaneously with filter"
     ],
-    "order": 2,
+    "order": 4,
     "published": true,
     "problem_uk": "Повідомлення про події розподілені між багатьма каналами. UA-War поєднує їх у стрічку, мапу й часову послідовність для подальшого аналізу.",
     "problem_en": "Event reports are scattered across many channels. UA-War organizes them into a feed, map and timeline for further analysis.",
@@ -533,7 +533,7 @@
       "City filter for feed and reports",
       "Real-time via WebSockets + EventLet"
     ],
-    "order": 3,
+    "order": 5,
     "published": true,
     "problem_uk": "Для аналізу публічних реакцій потрібні впорядковані повідомлення та часовий контекст. Платформа збирає матеріали й групує їх за містами та тональністю.",
     "problem_en": "Analyzing public reactions requires organized messages and temporal context. The platform collects material and groups it by city and sentiment.",
@@ -614,7 +614,7 @@
       "Research session history",
       "Word, PDF and HTML export"
     ],
-    "order": 1,
+    "order": 3,
     "published": true,
     "problem_uk": "Під час перевірки кандидата знахідки надходять із різних джерел і документів. Kiriko допомагає зібрати їх у структуровану чернетку для перевірки аналітиком.",
     "problem_en": "Candidate research produces findings across sources and documents. Kiriko brings them into a structured draft for an analyst to review.",
