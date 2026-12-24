@@ -865,7 +865,15 @@
     "contact.hint.development": "Яка платформа вас цікавить і для чого ви хочете її використовувати? Опишіть потрібний сценарій або інтеграцію.",
     "contact.format.individual": "Індивідуальне навчання",
     "contact.format.review": "Розбір кейсу",
-    "contact.format.team": "Навчання команди"
+    "contact.format.team": "Навчання команди",
+    "r.course.label": "Перший курс",
+    "r.course.pre": "Безкоштовний старт в OSINT у Telegram.",
+    "r.course.title": "OSINT у Telegram для початківців.",
+    "r.course.desc": "Коротка практична лекція 40 хв, пʼять уроків, інструменти Telescan, Funstat і Sherlock. Основи пошуку, перевірки й OPSEC. Українською, EN-субтитри.",
+    "r.course.meta": "40 хв · 5 лекцій · безкоштовно · Udemy",
+    "r.course.cta": "Пройти курс на Udemy",
+    "r.course.marker.top": "FREE COURSE / UDEMY",
+    "r.course.marker.bot": "5 LECTURES / 40 MIN / UA"
   },
   "en": {
     "home.mentor.label": "MENTORING / PRACTICE",
@@ -1733,6 +1741,14 @@
     "contact.hint.development": "Which platform interests you, and what would you like to do with it? Describe your use case or integration.",
     "contact.format.individual": "Individual mentoring",
     "contact.format.review": "Case review",
-    "contact.format.team": "Team training"
+    "contact.format.team": "Team training",
+    "r.course.label": "First course",
+    "r.course.pre": "A free start into OSINT in Telegram.",
+    "r.course.title": "OSINT in Telegram for beginners.",
+    "r.course.desc": "A short 40-minute practical lecture, five lessons, Telescan, Funstat and Sherlock tools. Fundamentals of search, verification and OPSEC. Ukrainian audio with English captions.",
+    "r.course.meta": "40 min · 5 lectures · free · Udemy",
+    "r.course.cta": "Take the course on Udemy",
+    "r.course.marker.top": "FREE COURSE / UDEMY",
+    "r.course.marker.bot": "5 LECTURES / 40 MIN / UA"
   }
 }
