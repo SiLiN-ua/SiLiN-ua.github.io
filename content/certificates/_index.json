@@ -42,9 +42,23 @@
     "verify_url": "https://credsverse.com/credentials/ecbed687-6237-4233-b056-b4bb69632fd2?preview=1",
     "description_uk": "Проходження Qualifier A щорічного Maltego Community OSINT CTF — офіційного онлайн-турніру, що охоплює 12 OSINT-категорій за 4 години: Geolocation, Chronolocation, Social Media, Fraud, Dark Web, Maritime & Aviation, Threat Intelligence, Due Diligence, Competitive Intelligence, Brand Protection, Trust & Safety та Physical Security. Через дорогу приєднався із двогодинним запізненням — фактично працював половину відведеного часу. Індивідуальний залік: 74 місце з 2613 балами, хоча б один solve у кожній з 12 категорій. Наступний етап — Qualifier B у листопаді 2026. ІД облікових даних: ecbed687-6237-4233-b056-b4bb69632fd2.",
     "description_en": "Completion of Qualifier A in the annual Maltego Community OSINT CTF — an official online tournament covering 12 OSINT categories over 4 hours: Geolocation, Chronolocation, Social Media, Fraud, Dark Web, Maritime & Aviation, Threat Intelligence, Due Diligence, Competitive Intelligence, Brand Protection, Trust & Safety and Physical Security. Joined two hours late due to travel — effectively worked half of the allotted time. Individual standing: 74th place with 2613 points, with at least one solve in every one of the 12 categories. Qualifier B follows in November 2026. Credential ID: ecbed687-6237-4233-b056-b4bb69632fd2.",
-    "order": 1,
+    "order": 2,
     "published": true,
     "__slug": "maltego-ctf-qualifier-a"
+  },
+  {
+    "title": "Maltego Community OSINT CTF · Qualifier B",
+    "issuer": "Maltego",
+    "date": "2026-11-13T00:00:00.000Z",
+    "credential_id": "eb27b2e9-2775-496e-9baf-7867e0640b2a",
+    "recipient": "Yehor Selin",
+    "image": "/img/uploads/certificates/maltego-ctf-qualifier-b.png",
+    "verify_url": "https://credsverse.com/credentials/eb27b2e9-2775-496e-9baf-7867e0640b2a?preview=1",
+    "description_uk": "Другий кваліфікаційний етап річного Maltego Community OSINT CTF Championship 2026-27. 4 години, десятки задач: геолокація, хронолокація, трекінг суден і літаків, робота за особою зацікавлення. Гранд-фінал Championship заплановано на січень 2027. ІД облікових даних: eb27b2e9-2775-496e-9baf-7867e0640b2a.",
+    "description_en": "The second qualifying round of the annual Maltego Community OSINT CTF Championship 2026-27. 4 hours, dozens of challenges: geolocation, chronolocation, vessel and aircraft tracking, person-of-interest work. The Championship Grand Final is scheduled for January 2027. Credential ID: eb27b2e9-2775-496e-9baf-7867e0640b2a.",
+    "order": 1,
+    "published": true,
+    "__slug": "maltego-ctf-qualifier-b"
   },
   {
     "title": "OSINT: Educational Series",
@@ -135,7 +149,7 @@
     "verify_url": "https://factory.cancred.ca/obv3/credentials/79f48d58e14a1a37926c587d32e8657999853425.html",
     "description_uk": "Участь у глобальному live-CTF Trace Labs Global OSINT Search Party — некомерційній ініціативі, що допомагає правоохоронним органам знаходити зниклих безвісти людей через колективний OSINT-пошук. Команди у прямому ефірі досліджують реальні відкриті справи зникнень. ІД облікових даних: 79f48d58e14a1a37926c587d32e8657999853425.",
     "description_en": "Participation in Trace Labs Global OSINT Search Party — a non-profit live CTF that helps law enforcement locate missing persons through crowdsourced OSINT. Teams work in real time on active missing-person cases. Credential ID: 79f48d58e14a1a37926c587d32e8657999853425.",
-    "order": 2,
+    "order": 3,
     "published": true,
     "__slug": "trace-labs-ctf-participant"
   },
@@ -150,7 +164,7 @@
     "skills": "Background Investigation · Due Diligence · OSINT Methodology",
     "description_uk": "Сертифікат випуску (Certificate of Graduation) від OSINT Combine Academy у партнерстві з Trace Labs. Курс охоплює методологію відкритих джерел, стандарти документування, робочі процеси у розслідуваннях, юридичні та етичні рамки. Визнаний галузевий стандарт для аналітиків-початківців. Серійний номер сертифіката: cert_20yjfgdn.",
     "description_en": "Certificate of Graduation from OSINT Combine Academy in partnership with Trace Labs. The course covers open-source methodology, documentation standards, investigative workflows, and legal/ethical frameworks. A recognised industry standard for entry-level analysts. Serial number: cert_20yjfgdn.",
-    "order": 3,
+    "order": 4,
     "published": true,
     "__slug": "trace-labs-foundations"
   },
