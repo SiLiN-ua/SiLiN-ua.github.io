@@ -1,0 +1,13 @@
+{
+  "title": "Maltego Community OSINT CTF · Qualifier B",
+  "issuer": "Maltego",
+  "date": "2026-11-13T00:00:00.000Z",
+  "credential_id": "eb27b2e9-2775-496e-9baf-7867e0640b2a",
+  "recipient": "Yehor Selin",
+  "image": "/img/uploads/certificates/maltego-ctf-qualifier-b.png",
+  "verify_url": "https://credsverse.com/credentials/eb27b2e9-2775-496e-9baf-7867e0640b2a?preview=1",
+  "description_uk": "Другий кваліфікаційний етап річного Maltego Community OSINT CTF Championship 2026-27. 4 години, десятки задач: геолокація, хронолокація, трекінг суден і літаків, робота за особою зацікавлення. Гранд-фінал Championship заплановано на січень 2027. ІД облікових даних: eb27b2e9-2775-496e-9baf-7867e0640b2a.",
+  "description_en": "The second qualifying round of the annual Maltego Community OSINT CTF Championship 2026-27. 4 hours, dozens of challenges: geolocation, chronolocation, vessel and aircraft tracking, person-of-interest work. The Championship Grand Final is scheduled for January 2027. Credential ID: eb27b2e9-2775-496e-9baf-7867e0640b2a.",
+  "order": 1,
+  "published": true
+}
