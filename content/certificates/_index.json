@@ -28,7 +28,7 @@
     "skills": "Imagery Intelligence (IMINT) · Geospatial Intelligence · Remote Sensing · STANAG 6533 · Satellite Image Interpretation",
     "description_uk": "Професійний сертифікаційний курс аналітика IMINT (Imagery Intelligence) від LISA Institute (Мадрид). 150 годин, 6 модулів, 3 практичні роботи: фотоінтерпретація, аналіз супутникових знімків, повноформатний Informe de Explotación з нуля до впевненого робочого рівня. Модулі: вступ, концепції та термінологія IMINT; цикл розвідки IMINT; технологія (оптичні сенсори, SAR); техніки, методи та інструменти; застосування IMINT у прийнятті рішень; кейси та приклади аналізу. За час курсу пройдено сотні супутникових знімків, виміри в Google Earth Pro, класифікація об'єктів за STANAG 6533, читання BDA і написання звітів у міжнародному форматі. Викладачі: Carlos Broncano (полковник, 20+ років у Міністерстві оборони Іспанії, PhD у GIS) та Pablo Amado (GMV, SATCEN, Frontex). Координація: María Martínez. Код сертифіката: 198991483.",
     "description_en": "Professional certification course in Imagery Intelligence (IMINT) by LISA Institute (Madrid). 150 hours, 6 modules, 3 practical assignments: photo-interpretation, satellite imagery analysis, a full-scale Informe de Explotación from scratch to a confident working level. Modules: IMINT concepts and terminology; the IMINT intelligence cycle; sensors and technology (optical, SAR); analytical techniques, methods and tools; applying IMINT to decision-making; case studies and real-world examples. Over the course: hundreds of satellite images reviewed, proper measurement in Google Earth Pro, object classification per STANAG 6533, BDA reading and reports produced in a proper international format. Instructors: Carlos Broncano (Colonel, 20+ years with the Spanish Ministry of Defense, PhD in GIS) and Pablo Amado (GMV, SATCEN, Frontex). Coordination: María Martínez. Credential code: 198991483.",
-    "order": 3,
+    "order": 0,
     "published": true,
     "__slug": "imint-lisa-institute"
   },
@@ -42,7 +42,7 @@
     "verify_url": "https://credsverse.com/credentials/ecbed687-6237-4233-b056-b4bb69632fd2?preview=1",
     "description_uk": "Проходження Qualifier A щорічного Maltego Community OSINT CTF — офіційного онлайн-турніру, що охоплює 12 OSINT-категорій за 4 години: Geolocation, Chronolocation, Social Media, Fraud, Dark Web, Maritime & Aviation, Threat Intelligence, Due Diligence, Competitive Intelligence, Brand Protection, Trust & Safety та Physical Security. Через дорогу приєднався із двогодинним запізненням — фактично працював половину відведеного часу. Індивідуальний залік: 74 місце з 2613 балами, хоча б один solve у кожній з 12 категорій. Наступний етап — Qualifier B у листопаді 2026. ІД облікових даних: ecbed687-6237-4233-b056-b4bb69632fd2.",
     "description_en": "Completion of Qualifier A in the annual Maltego Community OSINT CTF — an official online tournament covering 12 OSINT categories over 4 hours: Geolocation, Chronolocation, Social Media, Fraud, Dark Web, Maritime & Aviation, Threat Intelligence, Due Diligence, Competitive Intelligence, Brand Protection, Trust & Safety and Physical Security. Joined two hours late due to travel — effectively worked half of the allotted time. Individual standing: 74th place with 2613 points, with at least one solve in every one of the 12 categories. Qualifier B follows in November 2026. Credential ID: ecbed687-6237-4233-b056-b4bb69632fd2.",
-    "order": 0,
+    "order": 1,
     "published": true,
     "__slug": "maltego-ctf-qualifier-a"
   },
@@ -135,7 +135,7 @@
     "verify_url": "https://factory.cancred.ca/obv3/credentials/79f48d58e14a1a37926c587d32e8657999853425.html",
     "description_uk": "Участь у глобальному live-CTF Trace Labs Global OSINT Search Party — некомерційній ініціативі, що допомагає правоохоронним органам знаходити зниклих безвісти людей через колективний OSINT-пошук. Команди у прямому ефірі досліджують реальні відкриті справи зникнень. ІД облікових даних: 79f48d58e14a1a37926c587d32e8657999853425.",
     "description_en": "Participation in Trace Labs Global OSINT Search Party — a non-profit live CTF that helps law enforcement locate missing persons through crowdsourced OSINT. Teams work in real time on active missing-person cases. Credential ID: 79f48d58e14a1a37926c587d32e8657999853425.",
-    "order": 1,
+    "order": 2,
     "published": true,
     "__slug": "trace-labs-ctf-participant"
   },
@@ -150,7 +150,7 @@
     "skills": "Background Investigation · Due Diligence · OSINT Methodology",
     "description_uk": "Сертифікат випуску (Certificate of Graduation) від OSINT Combine Academy у партнерстві з Trace Labs. Курс охоплює методологію відкритих джерел, стандарти документування, робочі процеси у розслідуваннях, юридичні та етичні рамки. Визнаний галузевий стандарт для аналітиків-початківців. Серійний номер сертифіката: cert_20yjfgdn.",
     "description_en": "Certificate of Graduation from OSINT Combine Academy in partnership with Trace Labs. The course covers open-source methodology, documentation standards, investigative workflows, and legal/ethical frameworks. A recognised industry standard for entry-level analysts. Serial number: cert_20yjfgdn.",
-    "order": 2,
+    "order": 3,
     "published": true,
     "__slug": "trace-labs-foundations"
   },
