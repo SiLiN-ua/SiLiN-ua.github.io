@@ -60,6 +60,39 @@ function labels(){
  toggle.title=toggle.ariaLabel=quiet?t('Увімкнути сніг','Enable snow'):t('Вимкнути сніг','Disable snow')
  toggle.setAttribute('aria-pressed',String(!quiet))
 }
+function soundtrack(){
+ const music=new Audio('carol27.mp3'),header=document.querySelector('#audio')
+ const original=header?.textContent
+ music.loop=true
+ let enabled=true,playingVideo=false,pending=false
+ try{enabled=localStorage.getItem('holiday27sound')!=='off'}catch{}
+ const controls=[...root.querySelectorAll('.tune')]
+ if(header){controls.push(header);root.querySelector('.outside').hidden=true}
+ function render(){
+  const on=!music.paused
+  for(const b of controls){
+   b.textContent='♫ '+(on?'ON':'OFF')
+   b.setAttribute('aria-pressed',String(on))
+   b.ariaLabel=(card.lang==='en'?(on?'Mute music':'Play music'):(on?'Вимкнути музику':'Увімкнути музику'))
+  }
+ }
+ function sync(){
+  if(!enabled||playingVideo||document.hidden||!phase){music.pause();render();return}
+  if(music.paused&&!pending){pending=true;music.play().catch(()=>{}).finally(()=>{pending=false;render()})}
+ }
+ for(const b of controls)b.addEventListener('click',e=>{
+  e.stopImmediatePropagation();enabled=music.paused
+  try{localStorage.setItem('holiday27sound',enabled?'on':'off')}catch{}
+  sync()
+ },{capture:true,signal:events.signal})
+ document.addEventListener('click',e=>{if(!e.composedPath().some(n=>controls.includes(n)))sync()},{capture:true,signal:events.signal})
+ document.addEventListener('visibilitychange',sync,{signal:events.signal})
+ music.onplaying=music.onpause=render
+ events.signal.addEventListener('abort',()=>{music.onplaying=music.onpause=null;music.pause();music.removeAttribute('src');music.load();if(header){header.textContent=original;header.removeAttribute('aria-pressed');header.removeAttribute('aria-label')}})
+ render();sync()
+ return v=>{playingVideo=v;sync();render()}
+}
+
 function mount(){
  events=new AbortController()
  host=document.createElement('div');host.id='winter27';document.body.append(host)
@@ -104,7 +137,10 @@ function mount(){
  @keyframes glint{0%,65%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3)}80%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
  }
  .quiet .magic{display:none}
- </style><canvas aria-hidden="true"></canvas><button class="snow">❄</button><button class="gift"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C1 8 5 0 9 4L12 8C23 8 19 0 15 4Z"/></svg></button><dialog aria-labelledby="wish"><div class="scene"><img alt=""><div class="magic" aria-hidden="true"></div></div><div class="language"><button data-choice="uk" lang="uk" aria-label="Українська">UA</button><button data-choice="en" lang="en" aria-label="English">EN</button></div><button class="close">×</button><small>✦　2027　✦</small><h2 id="wish"></h2><p></p><i></i><button class="enter" autofocus></button></dialog>`
+ .tune{position:absolute;background:#071424ed;border:1px solid #f4ce8677;border-radius:24px;top:13px;right:60px;height:40px;padding:0 10px;font:bold 12px Arial;color:#ffe3ab}
+ .outside{top:auto;bottom:calc(14% + 86px);right:6px}
+ @media(max-width:640px){.outside{bottom:calc(10% + 76px)}}
+ </style><button class="tune outside"></button><canvas aria-hidden="true"></canvas><button class="snow">❄</button><button class="gift"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C1 8 5 0 9 4L12 8C23 8 19 0 15 4Z"/></svg></button><dialog aria-labelledby="wish"><div class="scene"><img alt=""><div class="magic" aria-hidden="true"></div></div><div class="language"><button data-choice="uk" lang="uk" aria-label="Українська">UA</button><button data-choice="en" lang="en" aria-label="English">EN</button></div><button class="tune"></button><button class="close">×</button><small>✦　2027　✦</small><h2 id="wish"></h2><p></p><i></i><button class="enter" autofocus></button></dialog>`
  canvas=root.querySelector('canvas');card=root.querySelector('dialog')
  root.querySelector('.gift').onclick=()=>{card.querySelector('img').src='winter27.png';card.showModal()}
  card.onclick=e=>{
@@ -122,9 +158,11 @@ function mount(){
  card.onkeydown=e=>e.stopPropagation()
  card.onwheel=e=>e.stopPropagation()
  root.querySelector('.snow').onclick=()=>{quiet=!quiet;saved('quiet',quiet?'1':'0');labels();paint()}
- const videoState=()=>{host.style.display=Array.from(document.querySelectorAll("video")).some(v=>v.controls&&!v.paused)?"none":""}
+ const audioState=soundtrack()
+ const videoState=()=>{const active=Array.from(document.querySelectorAll("video")).some(v=>v.controls&&!v.paused);host.style.display=active?"none":"";audioState(active)}
  for(const event of ["play","pause","ended","emptied"])document.addEventListener(event,videoState,{capture:true,signal:events.signal})
  videoObserver=new MutationObserver(videoState);videoObserver.observe(document.getElementById("stage")||host,{childList:true})
+ videoState()
  observer=new MutationObserver(labels);observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  addEventListener('resize',paint);paint()
 }
