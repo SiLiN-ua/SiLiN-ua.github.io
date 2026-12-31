@@ -73,7 +73,7 @@ function compose(){
  }
  if(page===1){
  const x=storyFor(sub)
- stage.innerHTML=scene(t('РЕКОНСТРУКЦІЯ','RECONSTRUCTION')+'　 /　 '+t(x[6],x[7]),t(x[8],x[9]),t(x[10],x[11]),link('cases.html?slug='+x[2],t('Читати справу','Read case')),'<div class="art extra story-'+x[1]+'" style="background-image:url('+x[3]+')"></div>')
+ stage.innerHTML=scene(t('РЕКОНСТРУКЦІЯ','RECONSTRUCTION')+'　 /　 '+t(x[6],x[7]),t(x[8],x[9]),t(x[10],x[11]),link('cases.html?slug='+x[2],t('Читати справу','Read case'))+link('cases.html',t('Читати всі справи','Read all cases')),'<div class="art extra story-'+x[1]+'" style="background-image:url('+x[3]+')"></div>')
  storyControls()
  if(old&&!reduced.matches){
   old.classList.add('leaving');stage.querySelector(".extra").after(old)
