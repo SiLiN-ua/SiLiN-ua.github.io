@@ -172,10 +172,10 @@ function update(){
  if(next===phase)return
  phase=next
  if(!phase){
-  if(host){card.close();host.remove();events.abort();videoObserver.disconnect();host=null;observer.disconnect();cancelAnimationFrame(frame);removeEventListener('resize',paint)}
+  if(host){card.close();host.remove();window.dispatchEvent(new Event("portraitseason"));events.abort();videoObserver.disconnect();host=null;observer.disconnect();cancelAnimationFrame(frame);removeEventListener('resize',paint)}
   return
  }
- if(!host)mount()
+ if(!host){mount();window.dispatchEvent(new Event("portraitseason"))}
  labels()
  if(!saved(phase)&&!document.fullscreenElement&&!document.querySelector('dialog[open],video:not([muted]):fullscreen')&&!Array.from(document.querySelectorAll('video')).some(v=>!v.paused&&v.controls)){
   root.querySelector('img').src='winter27.png'

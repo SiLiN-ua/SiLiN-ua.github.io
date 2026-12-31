@@ -1,5 +1,31 @@
 export function draw(canvas,animate=true){
  const photo=new Image(),ctx=canvas.getContext('2d')
+ const hat=new Image()
+ let refresh=()=>{}
+ function season(){
+  if(document.getElementById('winter27')&&!hat.src)hat.src='santa27.png'
+  refresh()
+ }
+ hat.onload=()=>refresh()
+ window.addEventListener('portraitseason',season)
+ season()
+ const dispose=new MutationObserver(()=>{if(!canvas.isConnected){window.removeEventListener('portraitseason',season);dispose.disconnect()}})
+ dispose.observe(canvas.parentElement,{childList:true})
+ function portrait(x,y,s){
+  const festive=hat.naturalWidth&&document.getElementById('winter27')
+  if(festive){
+   const shift=Math.max(.065*s,Math.min(canvas.height*.15,canvas.width*.12)-y)
+   ctx.drawImage(photo,0,0,photo.naturalWidth,1,x,y,s,shift+1)
+   y+=shift
+  }
+  ctx.drawImage(photo,x,y,s,s)
+  if(festive){
+   ctx.save();ctx.translate(x+s*.533,y+s*.157);ctx.rotate(.075)
+   ctx.shadowColor='rgba(0,0,0,.42)';ctx.shadowBlur=s*.009;ctx.shadowOffsetY=s*.005
+   ctx.drawImage(hat,-s*.2,-s*.146,s*.349,s*.179)
+   ctx.restore()
+  }
+ }
  photo.onload=()=>{
   if(!canvas.isConnected)return
   const reduced=!animate||matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -46,16 +72,17 @@ export function draw(canvas,animate=true){
    const drift=Math.exp(-t*3.5),co=Math.cos(angle),si=Math.sin(angle)
    ctx.globalCompositeOperation='source-over'
    ctx.globalAlpha=reveal
-   ctx.drawImage(photo,cx-size*1.06,cy-size*.538,size*2,size*2)
+   portrait(cx-size*1.06,cy-size*.538,size*2)
    if(reveal===1){
     window.removeEventListener('pointermove',follow)
-    const observer=new ResizeObserver(()=>{
+    refresh=()=>{
      if(!canvas.isConnected)return
      const ratio=Math.min(devicePixelRatio,2)
      const W=canvas.width=Math.round(canvas.clientWidth*ratio),H=canvas.height=Math.round(canvas.clientHeight*ratio)
      const S=Math.max(W,H)
-     ctx.drawImage(photo,(W-S)/2,(H-S)*.1,S,S)
-    })
+     portrait((W-S)/2,(H-S)*.1,S)
+    }
+    const observer=new ResizeObserver(refresh)
     observer.observe(canvas)
     const cleanup=new MutationObserver(()=>{if(!canvas.isConnected){observer.disconnect();cleanup.disconnect()}})
     cleanup.observe(document.body,{childList:true,subtree:true})

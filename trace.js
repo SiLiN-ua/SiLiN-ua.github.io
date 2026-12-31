@@ -2,7 +2,7 @@ import {archive} from './trace-archive.js?v=10'
 function memoirPlayer(english){
  return '<video class="trailer" controls playsinline preload="metadata" poster="memoir-06.jpg" src="Vse-Dobre-06.mp4"></video>'
 }
-import {draw} from './face.js?v=soft14'
+import {draw} from './face.js?v=hat27'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],en=location.search.includes('lang=en'),t=(a,b)=>en?b:a
 document.documentElement.lang=en?'en':'uk'
 try{localStorage.setItem('ys_lang',document.documentElement.lang)}catch{}
