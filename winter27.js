@@ -61,9 +61,9 @@ function labels(){
  toggle.setAttribute('aria-pressed',String(!quiet))
 }
 function soundtrack(){
- const music=new Audio('carol27.mp3'),header=document.querySelector('#audio')
+ const music=new Audio('christmas-carols-27.mp3'),header=document.querySelector('#audio')
  const original=header?.textContent
- music.loop=true
+ music.loop=true;music.volume=0.42
  let enabled=true,playingVideo=false,pending=false
  try{enabled=localStorage.getItem('holiday27sound')!=='off'}catch{}
  const controls=[...root.querySelectorAll('.tune')]
