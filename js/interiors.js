@@ -1,5 +1,5 @@
 /* Portfolio-only navigation, catalogues and reader tools. No game state access. */
-import('../inside.js');
+import('../inside.js?v=audit29');
 (()=>{'use strict';
  const page=document.body.className.match(/page-([\w-]+)/)?.[1]||'';
  const en=()=>document.documentElement.lang==='en';

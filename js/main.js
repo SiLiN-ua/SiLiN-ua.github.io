@@ -9,6 +9,8 @@
 
   const STORAGE = 'ys_lang';
   const DEFAULT = 'uk';
+  const requestedLang=new URLSearchParams(location.search).get('lang');
+  if(['uk','en'].includes(requestedLang)) localStorage.setItem(STORAGE,requestedLang);
   let dict = {};
 
   async function loadDict() {
@@ -62,7 +64,12 @@
 
   function initLangSwitcher() {
     document.querySelectorAll('.nav__lang button').forEach(b => {
-      b.addEventListener('click', () => applyLang(b.dataset.lang));
+      b.addEventListener('click', () => {
+        const u=new URL(location.href);
+        u.searchParams.set('lang',b.dataset.lang);
+        history.replaceState(history.state,'',u);
+        applyLang(b.dataset.lang);
+      });
     });
   }
 

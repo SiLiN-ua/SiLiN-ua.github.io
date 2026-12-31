@@ -8,7 +8,9 @@
     "summary_en": "Coverage of the cross-border scope of the scam — Latvian citizens were the primary victims of the call-centre. Losses in this episode totalled around €40,000. The article describes the technique used to persuade victims and extract funds.",
     "order": 3,
     "published": true,
-    "__slug": "com1-latvians"
+    "__slug": "com1-latvians",
+    "title_en": "Fraudulent call centre in Kamianske targeted Latvians",
+    "source_en": "COM1"
   },
   {
     "title": "На Дніпропетровщині викрили call-центр, провідником якого вважають довірену особу «злодія в законі» Лаші Свана",
@@ -19,7 +21,9 @@
     "summary_en": "In-depth material by a specialised investigative publication on the structure of the organised crime group whose leadership investigators link to a trusted associate of the 'thief-in-law' Lasha Svan. The article details hierarchy, roles, and financial flows of the scheme.",
     "order": 4,
     "published": true,
-    "__slug": "detective-info-svan"
+    "__slug": "detective-info-svan",
+    "title_en": "Police uncover a call centre in the Dnipro region allegedly linked to an associate of Lasha Svan",
+    "source_en": "Detective Info"
   },
   {
     "title": "У Кам'янському шахрайські «кол-центри» видурювали гроші в іноземців",
@@ -30,7 +34,9 @@
     "summary_en": "Regional coverage of the exposure of a fraud call-centre network in Kamianske, Dnipropetrovsk region. Operators impersonated bank and financial-institution staff to extract funds from foreign citizens. Article includes on-scene video footage.",
     "order": 2,
     "published": true,
-    "__slug": "nashreporter-kamianske"
+    "__slug": "nashreporter-kamianske",
+    "title_en": "Fraudulent call centres in Kamianske tricked foreign nationals into sending money",
+    "source_en": "Nash Reporter"
   },
   {
     "title": "Ошукали громадян Литви на 11 мільйонів: поліція затримала працівників шахрайського call-центру",
@@ -41,6 +47,8 @@
     "summary_en": "Coverage by Ukraine's largest state news agency of the operation's final phase — a call-centre in Kamianske defrauded Lithuanian citizens of 11 million UAH. Operators were detained, equipment and financial documents seized.",
     "order": 1,
     "published": true,
-    "__slug": "ukrinform-lithuania-11m"
+    "__slug": "ukrinform-lithuania-11m",
+    "title_en": "Lithuanians defrauded of 11 million as police detain call centre employees",
+    "source_en": "Ukrinform"
   }
 ]

@@ -17,7 +17,8 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "~20 год · сертифікат · Victory Drones / Molfar / ЦПК / YouControl Academy",
-          "meta_en": "~20 hrs · certificate · Victory Drones / Molfar / ACC / YouControl Academy"
+          "meta_en": "~20 hrs · certificate · Victory Drones / Molfar / ACC / YouControl Academy",
+          "name_en": "OSINT: Open-Source Intelligence and Information Security"
         },
         {
           "name": "OSINT-школа",
@@ -30,7 +31,9 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "Формат «серіалу» · державна платформа",
-          "meta_en": "«Series» format · state platform"
+          "meta_en": "«Series» format · state platform",
+          "name_en": "OSINT School",
+          "provider_en": "Diia.Education"
         },
         {
           "name": "OSINT. Робота з реєстрами",
@@ -43,7 +46,9 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "ЄДРПОУ · ProZorro · Datacrat · санкційні бази · сертифікат",
-          "meta_en": "EDRPOU · ProZorro · Datacrat · sanctions databases · certificate"
+          "meta_en": "EDRPOU · ProZorro · Datacrat · sanctions databases · certificate",
+          "name_en": "OSINT: Working with Public Registers",
+          "provider_en": "Diia.Business × YouControl Academy"
         },
         {
           "name": "Навчання інструментам OSINT для держслужби",
@@ -56,7 +61,9 @@
           "language": "uk",
           "format": "workshop",
           "meta_uk": "Підтримка Centre for Information Resilience",
-          "meta_en": "Supported by Centre for Information Resilience"
+          "meta_en": "Supported by Centre for Information Resilience",
+          "name_en": "OSINT Tools for Civil Servants",
+          "provider_en": "NAUCS"
         },
         {
           "name": "OSINT-аналітика для ветеранів та ветеранок",
@@ -69,7 +76,9 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "Проєкт «Шлях ветерана · Освіта»",
-          "meta_en": "«Veteran's Path · Education» project"
+          "meta_en": "«Veteran's Path · Education» project",
+          "name_en": "OSINT Analysis for Veterans",
+          "provider_en": "Ukrainian Veterans Foundation"
         },
         {
           "name": "Безкоштовний онлайн-курс з OSINT-розвідки",
@@ -82,7 +91,8 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "4 модулі · 5-й (технічний OSINT) у розробці",
-          "meta_en": "4 modules · 5th (technical OSINT) in development"
+          "meta_en": "4 modules · 5th (technical OSINT) in development",
+          "name_en": "Free Online OSINT Course"
         },
         {
           "name": "OSINT: як знайти будь-яку інформацію в Інтернеті",
@@ -95,7 +105,8 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "Комерційна освітня платформа",
-          "meta_en": "Commercial ed-tech platform"
+          "meta_en": "Commercial ed-tech platform",
+          "name_en": "OSINT: How to Find Information Online"
         },
         {
           "name": "OSINT-аналітик",
@@ -108,7 +119,8 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "Комерційна ed-tech",
-          "meta_en": "Commercial ed-tech"
+          "meta_en": "Commercial ed-tech",
+          "name_en": "OSINT Analyst"
         },
         {
           "name": "OSINT у Telegram для початківців: пошук, перевірка та OPSEC",
@@ -121,7 +133,8 @@
           "language": "uk",
           "format": "course",
           "meta_uk": "40 хв · 5 лекцій · Telescan / Funstat / Sherlock · українською · EN субтитри",
-          "meta_en": "40 min · 5 lectures · Telescan / Funstat / Sherlock · Ukrainian audio · EN captions"
+          "meta_en": "40 min · 5 lectures · Telescan / Funstat / Sherlock · Ukrainian audio · EN captions",
+          "name_en": "Telegram OSINT for Beginners: Search, Verification and OPSEC"
         }
       ]
     },
@@ -141,7 +154,8 @@
           "language": "uk",
           "format": "book",
           "meta_uk": "PDF · UA + EN · практичні вправи + case studies",
-          "meta_en": "PDF · UA + EN · practical exercises + case studies"
+          "meta_en": "PDF · UA + EN · practical exercises + case studies",
+          "name_en": "The Shadow Files · Vol. I: Foundations"
         },
         {
           "name": "The Shadow Files · Том II: Крос-платформна атрибуція",
@@ -154,7 +168,8 @@
           "language": "uk",
           "format": "book",
           "meta_uk": "PDF · UA + EN · продовження Vol I",
-          "meta_en": "PDF · UA + EN · sequel to Vol I"
+          "meta_en": "PDF · UA + EN · sequel to Vol I",
+          "name_en": "The Shadow Files · Vol. II: Cross-Platform Attribution"
         },
         {
           "name": "За цифровим слідом · Behind the Digital Trace",
@@ -167,7 +182,8 @@
           "language": "uk",
           "format": "book",
           "meta_uk": "Мемуар · 15 розділів + епілог · UA + EN",
-          "meta_en": "Memoir · 15 chapters + epilogue · UA + EN"
+          "meta_en": "Memoir · 15 chapters + epilogue · UA + EN",
+          "name_en": "Behind the Digital Trace"
         }
       ]
     },
@@ -259,7 +275,8 @@
           "language": "en",
           "format": "reference",
           "meta_uk": "Безкоштовно · Debian-based",
-          "meta_en": "Free · Debian-based"
+          "meta_en": "Free · Debian-based",
+          "name_en": "OSINT VM 2026.05 (Research Environment)"
         }
       ]
     },

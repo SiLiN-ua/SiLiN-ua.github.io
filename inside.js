@@ -56,6 +56,6 @@ if(page==='cases'&&new URLSearchParams(location.search).get('slug')){
   q('#article-body')?.before(a)
  }
 }
-if(page==='play'&&hero){const a=document.createElement('a');a.href='trace.html#6';a.className='trace-return';a.textContent='↖ THE HUMAN TRACE / 06';hero.append(a)}
+if(page==='play'&&hero){const a=document.createElement('a');a.href='trace.html'+(document.documentElement.lang==='en'?'?lang=en':'')+'#6';a.className='trace-return';a.textContent='↖ THE HUMAN TRACE / 06';hero.append(a)}
 if(page==='simulator-01')q('[data-case-id="shadow-candidate"]')?.setAttribute('id','shadow-candidate')
 })()

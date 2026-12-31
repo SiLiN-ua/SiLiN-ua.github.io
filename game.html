@@ -32,7 +32,7 @@
     var nick = localStorage.getItem('ss.nickname');
     var el = document.getElementById('nick-badge');
     if (nick && el) {
-      var isEn = (localStorage.getItem('yehor.lang') || 'uk') === 'en';
+      var isEn = (localStorage.getItem('ys_lang') || 'uk') === 'en';
       el.innerHTML = (isEn ? '👤 as <strong>' : '👤 як <strong>') + nick + '</strong>';
       el.hidden = false;
       el.title = isEn ? 'To change nick: clear localStorage or use different browser' : 'Змінити нік: очистити localStorage або інший браузер';
@@ -53,7 +53,7 @@
 </main>
 
 <script src="js/graph.js"></script>
-<script src="js/main.js?v=20261003a"></script>
+<script src="js/main.js?v=audit29"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <script src="js/jargon.js?v=3"></script>
 <script type="module" src="js/game.js?v=26"></script>

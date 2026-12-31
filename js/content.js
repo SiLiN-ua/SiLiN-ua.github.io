@@ -60,7 +60,7 @@
       : '';
     const sourceLbl = escapeHtml(dict['card.source'] || 'Джерело');
     const source = item.source
-      ? `<div style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mute);margin-top:1rem">${sourceLbl} · ${escapeHtml(item.source)}</div>`
+      ? `<div style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mute);margin-top:1rem">${sourceLbl} · ${escapeHtml(tr(item,'source'))}</div>`
       : '';
     const linkLbl = escapeHtml(dict[collection === 'cases' ? 'cases.readMore' : 'cases.readMore'] || readMoreText || 'Читати →');
     return `
@@ -106,8 +106,8 @@
     const isPaid = item.paid === true;
     const price = Number(item.price_usd || 0);
     const links = [];
-    if (item.pdf_url_uk) links.push(`<a href="${escapeHtml(item.pdf_url_uk)}" target="_blank" rel="noopener" class="btn" style="padding:.6rem 1rem;font-size:.7rem">📖 Читати українською</a>`);
-    if (item.pdf_url_en) links.push(`<a href="${escapeHtml(item.pdf_url_en)}" target="_blank" rel="noopener" class="btn btn--ghost" style="padding:.6rem 1rem;font-size:.7rem">🇬🇧 Read in English</a>`);
+    if (item.pdf_url_uk) links.push(`<a href="${escapeHtml(item.pdf_url_uk)}" target="_blank" rel="noopener" class="btn" style="padding:.6rem 1rem;font-size:.7rem">📖 ${LANG()==='en'?'Read in Ukrainian':'Читати українською'}</a>`);
+    if (item.pdf_url_en) links.push(`<a href="${escapeHtml(item.pdf_url_en)}" target="_blank" rel="noopener" class="btn btn--ghost" style="padding:.6rem 1rem;font-size:.7rem">🇬🇧 ${LANG()==='en'?'Read in English':'Читати англійською'}</a>`);
     else if (item.patreon_url) links.push(`<a href="${escapeHtml(item.patreon_url)}" target="_blank" rel="noopener" class="btn btn--ghost" style="padding:.6rem 1rem;font-size:.7rem">🇬🇧 English on Patreon ↗</a>`);
     if (!links.length && item.buy_url) links.push(`<a href="${escapeHtml(item.buy_url)}" target="_blank" rel="noopener" class="card__link">Читати ↗</a>`);
 
@@ -332,7 +332,7 @@
     const source = (item.source || item.source_url)
       ? `<div style="border:1px solid var(--border);border-left:2px solid var(--ice);padding:1rem 1.25rem;margin:2rem 0;background:rgba(15,21,36,.6);font-size:.9rem">
           <div style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin-bottom:.4rem">${sourceLbl}</div>
-          ${item.source ? `<div style="color:var(--cream)">${escapeHtml(item.source)}</div>` : ''}
+          ${item.source ? `<div style="color:var(--cream)">${escapeHtml(tr(item,'source'))}</div>` : ''}
           ${item.source_url ? `<a href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener" style="color:var(--ice-glow);word-break:break-all">${escapeHtml(item.source_url)}</a>` : ''}
         </div>`
       : '';
@@ -367,14 +367,14 @@
       if (!target) return;
       const dict = (window.__i18nDict && window.__i18nDict[LANG()]) || {};
       target.innerHTML = item ? renderArticle(item) : `<p>${escapeHtml(dict['card.notFound']||'Не знайдено.')} <a href="?">←</a></p>`;
-      if (item) document.title = tr(item, 'title') + ' · Єгор Селін';
+      if (item) document.title = tr(item, 'title') + (LANG()==='en'?' · Yehor Selin':' · Єгор Селін');
       return;
     }
     const items = await listCollection(collection);
     const target = document.querySelector(targetSelector);
     if (!target) return;
     if (items.length === 0) {
-      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:2rem 0">Поки що порожньо. Заходь на <a href="admin/">/admin</a> та додавай.</p>`;
+      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:2rem 0">${LANG()==='en'?'No entries yet.':'Поки немає матеріалів.'}</p>`;
       return;
     }
     target.innerHTML = items.map(x => renderCard(x, collection, readMoreText)).join('');
@@ -387,7 +387,7 @@
     const target = document.querySelector(targetSelector);
     if (!target) return;
     if (items.length === 0) {
-      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:2rem 0">Поки що порожньо. Заходь на <a href="admin/">/admin</a> та додавай.</p>`;
+      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:2rem 0">${LANG()==='en'?'No entries yet.':'Поки немає матеріалів.'}</p>`;
       return;
     }
     const lang = LANG();
@@ -486,7 +486,7 @@
     const target = document.querySelector(targetSelector);
     if (!target) return;
     if (items.length === 0) {
-      target.innerHTML = `<p class="center" style="grid-column:1/-1;color:var(--text-mute);padding:2rem 0">Поки що порожньо. Заходь на <a href="admin/">/admin</a> та додавай.</p>`;
+      target.innerHTML = `<p class="center" style="grid-column:1/-1;color:var(--text-mute);padding:2rem 0">${LANG()==='en'?'No entries yet.':'Поки немає матеріалів.'}</p>`;
       return;
     }
     target.innerHTML = items.map(renderToolCard).join('');
@@ -511,7 +511,7 @@
         </div>
         <div>${bodyHtml}</div>
         ${link}`;
-      document.title = title + ' · Єгор Селін';
+      document.title = title + (LANG()==='en'?' · Yehor Selin':' · Єгор Селін');
       return;
     }
     await renderTools(listSelector);
@@ -554,7 +554,7 @@
     const target = document.querySelector(targetSelector);
     if (!target) return;
     if (items.length === 0) {
-      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:2rem 0">Поки що порожньо. Заходь на <a href="admin/">/admin</a> та додавай.</p>`;
+      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:2rem 0">${LANG()==='en'?'No entries yet.':'Поки немає матеріалів.'}</p>`;
       return;
     }
     target.innerHTML = items.map(renderCertCard).join('');
@@ -567,10 +567,10 @@
     const date   = escapeHtml(fmtDate(item.date));
     const reason = escapeHtml(tr(item, 'reason'));
     const rank   = escapeHtml(tr(item, 'recipient_rank') || item.recipient_rank || '');
-    const recipient = escapeHtml(item.recipient || '');
-    const signedBy  = escapeHtml(item.signed_by || '');
+    const recipient = escapeHtml(tr(item,'recipient'));
+    const signedBy  = escapeHtml(tr(item,'signed_by'));
     const occasion  = escapeHtml(tr(item, 'occasion') || item.occasion || '');
-    const cid       = escapeHtml(item.credential_id || '');
+    const cid       = escapeHtml(tr(item,'credential_id'));
     const img       = item.image
       ? `<div class="cert__img award__img"><img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy"></div>`
       : '';
@@ -605,8 +605,8 @@
   }
 
   function renderMediaCard(item) {
-    const title  = escapeHtml(item.title || '');
-    const source = escapeHtml(item.source || '');
+    const title  = escapeHtml(tr(item,'title'));
+    const source = escapeHtml(tr(item,'source'));
     const date   = escapeHtml(fmtDate(item.date));
     const summary = escapeHtml(tr(item, 'summary'));
     const url    = escapeHtml(item.url || '');
@@ -797,7 +797,7 @@
     const cleanName = (l, host) => {
       const preferred = lang === 'uk' && l.title_uk ? l.title_uk : (l.real_title || l.title || host);
       const alternative = l.real_title || host;
-      let name = lang === 'uk' && hasRussianMarkers(preferred) ? alternative : preferred;
+      let name = lang==='en' && /[а-яіїє]/i.test(preferred) ? host : lang === 'uk' && hasRussianMarkers(preferred) ? alternative : preferred;
       name = String(name || host).replace(/\s+/g, ' ').trim();
       if (lang === 'uk' && hasRussianMarkers(name)) name = host || name;
       if (name.length > 92) {
@@ -1017,12 +1017,12 @@
     const items = await listCollection('projects');
     const item = items.find(x => x.__slug === slug);
     if (!item) {
-      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:5rem 0">Проєкт не знайдено. <a href="projects.html" style="color:var(--ice)">← до списку</a></p>`;
+      target.innerHTML = `<p class="center" style="color:var(--text-mute);padding:5rem 0">${LANG()==='en'?'Project not found.':'Проєкт не знайдено.'} <a href="projects.html" style="color:var(--ice)">← ${LANG()==='en'?'All projects':'Усі проєкти'}</a></p>`;
       return;
     }
     const dict = (window.__i18nDict && window.__i18nDict[LANG()]) || {};
     const L = (k, dflt) => escapeHtml(dict['projects.'+k] || dflt);
-    document.title = `${item.name} · Єгор Селін`;
+    document.title = `${item.name} · ${LANG()==='en'?'Yehor Selin':'Єгор Селін'}`;
     const name = escapeHtml(item.name || '');
     const subtitle = escapeHtml(tr(item, 'subtitle') || '');
     const tag = escapeHtml(item.tag || '');
@@ -1131,13 +1131,13 @@
       const rowHtml = (it) => {
         const forWhom = (lang === 'uk' ? it.for_whom_uk : it.for_whom_en) || it.for_whom_uk || '';
         const meta    = (lang === 'uk' ? it.meta_uk    : it.meta_en)    || it.meta_uk    || '';
-        const search  = (it.name + ' ' + it.provider + ' ' + forWhom + ' ' + meta).toLowerCase();
+        const search  = (tr(it,'name') + ' ' + tr(it,'provider') + ' ' + it.name + ' ' + forWhom + ' ' + meta).toLowerCase();
         let host = ''; try { host = new URL(it.url).hostname.replace(/^www\./, ''); } catch {}
         return `
           <tr class="edu-row" data-search="${escapeHtml(search)}" data-cost="${escapeHtml(it.cost||'')}" data-level="${escapeHtml(it.level||'')}" data-format="${escapeHtml(it.format||'')}" data-language="${escapeHtml(it.language||'')}">
             <td class="edu-col-name">
-              <div class="edu-name">${escapeHtml(it.name)}</div>
-              <div class="edu-provider">${escapeHtml(it.provider)}</div>
+              <div class="edu-name">${escapeHtml(tr(it,'name'))}</div>
+              <div class="edu-provider">${escapeHtml(tr(it,'provider'))}</div>
             </td>
             <td class="edu-col-whom">${escapeHtml(forWhom)}${meta ? `<div class="edu-meta">${escapeHtml(meta)}</div>` : ''}</td>
             <td class="edu-col-tags">

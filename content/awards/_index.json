@@ -16,7 +16,9 @@
     "reason_en": "For diligent service, high professionalism, and impeccable performance of official duties.",
     "order": 1,
     "published": true,
-    "__slug": "podyaka-departament-2022"
+    "__slug": "podyaka-departament-2022",
+    "recipient_en": "Yehor Mykolaiovych Selin",
+    "signed_by_en": "Valentyn Kopaiev · Head of the Department of Strategic Investigations, National Police of Ukraine, Police Colonel"
   },
   {
     "title": "Подяка Дніпропетровської обласної військової адміністрації",
@@ -35,7 +37,9 @@
     "reason_en": "For dedicated service to the Ukrainian people, implementation of state policy, and strengthening the rule of law during full-scale war. Work of the 2nd Division of the Strategic Investigations Department — countering transnational and ethnic organised crime groups.",
     "order": 2,
     "published": true,
-    "__slug": "podyaka-oda-lysak"
+    "__slug": "podyaka-oda-lysak",
+    "recipient_en": "Yehor Mykolaiovych Selin",
+    "signed_by_en": "Serhii Lysak · Head of the Regional State and Military Administration"
   },
   {
     "title": "Подяка Національної поліції України",
@@ -53,6 +57,9 @@
     "reason_en": "For successful and diligent performance of duty, loyalty to the Oath, high professionalism, and a significant personal contribution to protecting human rights and freedoms, countering crime, maintaining public safety and order, personal achievements in service, and effective execution of police tasks and functions.",
     "order": 3,
     "published": true,
-    "__slug": "podyaka-vygovskyi"
+    "__slug": "podyaka-vygovskyi",
+    "recipient_en": "Yehor Mykolaiovych Selin",
+    "signed_by_en": "Ivan Vyhivskyi · Head of the National Police of Ukraine, Police General of the Third Rank",
+    "credential_id_en": "Order No. 1382"
   }
 ]

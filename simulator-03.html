@@ -105,14 +105,14 @@
     <p class="ss-hero__lead" data-i18n="sim3.hero.lead">Третій трек. Один артефакт — і більше нічого. Флешка у скриньці, посилання на профіль, скриншот відгуку, папірець із QR-кодом, номер, який дзвонить щодня, мертва краудфандингова кампанія. Спочатку ти встановлюєш, хто за цим стоїть. Потім вирішуєш, що це насправді — бо у п'яти кейсах із шести це не те, у чому впевнений клієнт. 6 кейсів + Драбина атрибуції + перевірка на фальсифікованість + «Ну і що?» + повний розбір після кожного кейсу.</p>
     <div class="ss-hero__stripe">
       <div><span data-i18n="sim3.stripe.cases">Кейсів</span><strong>6</strong></div>
-      <div><span data-i18n="sim3.stripe.time">Час</span><strong>25-55 хв / кейс</strong></div>
+      <div><span data-i18n="sim3.stripe.time">Час</span><strong data-i18n="sim3.duration">25–55 хв на кейс</strong></div>
       <div><span data-i18n="sim3.stripe.new">Механіки</span><strong>Ladder · Falsifiability · So What · Debrief</strong></div>
       <div><span data-i18n="sim3.stripe.cert">Сертифікат</span><strong>Deanon Track</strong></div>
       <div><span data-i18n="sim3.stripe.reward">Мова</span><strong>UA · EN</strong></div>
     </div>
     <div class="sim3-status-banner">
       <div class="sim3-status-banner__dot"></div>
-      <div><strong data-i18n="sim3.status.title">TRACK III · LIVE</strong> · <span data-i18n="sim3.status.text">6 кейсів доступно · Драбина атрибуції + фальсифікованість + «Ну і що?» + розбір кейсу готові · грати зараз ↓</span></div>
+      <div><strong data-i18n="sim3.status.title">СИМУЛЯТОР III · НА ПЕРЕВІРЦІ</strong> · <span data-i18n="sim3.status.text">6 кейсів доступно · Драбина атрибуції + фальсифікованість + «Ну і що?» + розбір кейсу готові · грати зараз ↓</span></div>
     </div>
   </div>
 </section>
@@ -192,14 +192,14 @@
             <h4 data-i18n="sim3.case1.title">Кейс 1 · «Флешка у поштовій скриньці»</h4>
             <p data-i18n="sim3.case1.sub">CTO київського fintech-стартапу знаходить у під'їзній поштовій скриньці USB-флешку. Без записки. На ній один PDF: вісім фотографій його дітей біля школи, зняті протягом чотирьох тижнів. Клієнт приносить список із п'яти імен і просить перевірити їх у першу чергу. Цей список — уже інтерпретація, і починати з нього не варто.</p>
             <div class="game-row__chips">
-              <span class="proj-chip">Метадані PDF</span>
-              <span class="proj-chip">EXIF і GPS</span>
-              <span class="proj-chip">Локальні Telegram-спільноти</span>
-              <span class="proj-chip">Драбина атрибуції</span>
+              <span class="proj-chip" data-i18n="sim3.chip0">Метадані PDF</span>
+              <span class="proj-chip" data-i18n="sim3.chip1">EXIF і GPS</span>
+              <span class="proj-chip" data-i18n="sim3.chip2">Локальні Telegram-спільноти</span>
+              <span class="proj-chip" data-i18n="sim3.chip3">Драбина атрибуції</span>
             </div>
           </div>
           <div class="game-row__actions">
-            <a href="game.html?case=dead-drop-usb" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play">▶ Play</a>
+            <a href="game.html?case=dead-drop-usb" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play" data-i18n="sim.play">▶ Грати</a>
           </div>
         </article>
 
@@ -209,14 +209,14 @@
             <h4 data-i18n="sim3.case2.title">Кейс 2 · «Рекрутер, якого не існує»</h4>
             <p data-i18n="sim3.case2.sub">Одне посилання на профіль LinkedIn. «Senior technical recruiter», який третій тиждень листується з інженерами клієнта і ставить дедалі точніші питання про внутрішню архітектуру. Клієнт вважає це шахрайством із фейковими вакансіями. Артефакт — сам профіль: обличчя, стаж, зв'язки, історія публікацій.</p>
             <div class="game-row__chips">
-              <span class="proj-chip">Синтетичне обличчя</span>
-              <span class="proj-chip">Кластер профілів</span>
-              <span class="proj-chip">Інфраструктура домену</span>
-              <span class="proj-chip">Перевернутий мотив</span>
+              <span class="proj-chip" data-i18n="sim3.chip4">Синтетичне обличчя</span>
+              <span class="proj-chip" data-i18n="sim3.chip5">Кластер профілів</span>
+              <span class="proj-chip" data-i18n="sim3.chip6">Інфраструктура домену</span>
+              <span class="proj-chip" data-i18n="sim3.chip7">Перевернутий мотив</span>
             </div>
           </div>
           <div class="game-row__actions">
-            <a href="game.html?case=ghost-recruiter" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play">▶ Play</a>
+            <a href="game.html?case=ghost-recruiter" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play" data-i18n="sim.play">▶ Грати</a>
           </div>
         </article>
 
@@ -226,14 +226,14 @@
             <h4 data-i18n="sim3.case3.title">Кейс 3 · «Криваво-червоні відгуки»</h4>
             <p data-i18n="sim3.case3.sub">Один скриншот однозіркового відгуку. За ним — хвиля з десятків таких самих, яка за два тижні зняла рейтинг сімейного бізнесу з 4,8 до 3,1. Клієнт переконаний, що це конкурент через дорогу. Треба встановити, хто керує фермою відгуків, і — окремим питанням — чому це замовили саме зараз.</p>
             <div class="game-row__chips">
-              <span class="proj-chip">Ферма відгуків</span>
-              <span class="proj-chip">Патерн акаунтів</span>
-              <span class="proj-chip">Судові реєстри</span>
-              <span class="proj-chip">Хибний очевидний винуватець</span>
+              <span class="proj-chip" data-i18n="sim3.chip8">Ферма відгуків</span>
+              <span class="proj-chip" data-i18n="sim3.chip9">Патерн акаунтів</span>
+              <span class="proj-chip" data-i18n="sim3.chip10">Судові реєстри</span>
+              <span class="proj-chip" data-i18n="sim3.chip11">Хибна підозра</span>
             </div>
           </div>
           <div class="game-row__actions">
-            <a href="game.html?case=blood-red-reviews" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play">▶ Play</a>
+            <a href="game.html?case=blood-red-reviews" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play" data-i18n="sim.play">▶ Грати</a>
           </div>
         </article>
 
@@ -243,14 +243,14 @@
             <h4 data-i18n="sim3.case4.title">Кейс 4 · «QR у лобі»</h4>
             <p data-i18n="sim3.case4.sub">Паперовий флаєр із QR-кодом, знайдений у лобі бізнес-центру. Код веде на сторінку з погрозливим текстом на адресу однієї з компаній-орендарів. Служба безпеки бачить ідеологічну загрозу і хоче ім'я. Артефакт паперовий — отже, крім цифрового сліду, є ще друк, папір і фізичний доступ у будівлю.</p>
             <div class="game-row__chips">
-              <span class="proj-chip">Провенанс QR</span>
-              <span class="proj-chip">Форензика друку</span>
-              <span class="proj-chip">Журнали доступу</span>
-              <span class="proj-chip">Семантична пастка</span>
+              <span class="proj-chip" data-i18n="sim3.chip12">Походження QR-коду</span>
+              <span class="proj-chip" data-i18n="sim3.chip13">Експертиза друку</span>
+              <span class="proj-chip" data-i18n="sim3.chip14">Журнали доступу</span>
+              <span class="proj-chip" data-i18n="sim3.chip15">Семантична пастка</span>
             </div>
           </div>
           <div class="game-row__actions">
-            <a href="game.html?case=qr-on-flyer" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play">▶ Play</a>
+            <a href="game.html?case=qr-on-flyer" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play" data-i18n="sim.play">▶ Грати</a>
           </div>
         </article>
 
@@ -260,14 +260,14 @@
             <h4 data-i18n="sim3.case5.title">Кейс 5 · «Тихий сигнал»</h4>
             <p data-i18n="sim3.case5.sub">Один номер телефону. Дзвонить літній вдові щодня о тій самій порі, майже пів року. Ніхто не говорить. Родина клієнтки впевнена, що це підготовка до шахрайства з нерухомістю, і вимагає адресу. Кейс перевіряє не глибину, а вміння зупинитись: тут є щабель, на якому точніша відповідь дає нуль балів.</p>
             <div class="game-row__chips">
-              <span class="proj-chip">Провенанс номера</span>
-              <span class="proj-chip">Оголошення і барахолки</span>
-              <span class="proj-chip">Темпоральний анкор</span>
-              <span class="proj-chip">Пропорційність</span>
+              <span class="proj-chip" data-i18n="sim3.chip16">Походження номера</span>
+              <span class="proj-chip" data-i18n="sim3.chip17">Оголошення і барахолки</span>
+              <span class="proj-chip" data-i18n="sim3.chip18">Часовий орієнтир</span>
+              <span class="proj-chip" data-i18n="sim3.chip19">Пропорційність</span>
             </div>
           </div>
           <div class="game-row__actions">
-            <a href="game.html?case=silent-signal-call" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play">▶ Play</a>
+            <a href="game.html?case=silent-signal-call" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play" data-i18n="sim.play">▶ Грати</a>
           </div>
         </article>
 
@@ -277,14 +277,14 @@
             <h4 data-i18n="sim3.case6.title">Кейс 6 · «Привид Kickstarter» (ФІНАЛ)</h4>
             <p data-i18n="sim3.case6.sub">Кампанія на €1,4 млн, понад шість тисяч беккерів, півтора року апдейтів — і тиша. Ініціативна група беккерів скинулася на розслідування і хоче ім'я засновника. Німецька UG, номінальний директор, мертві домени. Найважчий кейс треку: правильна відповідь на щаблі Ідентифікатора — не ім'я, а структура, і фінал не дає перемоги.</p>
             <div class="game-row__chips">
-              <span class="proj-chip">Німецькі реєстри</span>
-              <span class="proj-chip">Кластеризація кампаній</span>
-              <span class="proj-chip">Інфраструктурні відбитки</span>
-              <span class="proj-chip">Системний висновок</span>
+              <span class="proj-chip" data-i18n="sim3.chip20">Німецькі реєстри</span>
+              <span class="proj-chip" data-i18n="sim3.chip21">Кластеризація кампаній</span>
+              <span class="proj-chip" data-i18n="sim3.chip22">Інфраструктурні відбитки</span>
+              <span class="proj-chip" data-i18n="sim3.chip23">Системний висновок</span>
             </div>
           </div>
           <div class="game-row__actions">
-            <a href="game.html?case=kickstarter-ghost" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play">▶ Play</a>
+            <a href="game.html?case=kickstarter-ghost" class="btn btn--filled game-row__play" data-umami-event="sim3-case-play" data-i18n="sim.play">▶ Грати</a>
           </div>
         </article>
 
@@ -338,7 +338,7 @@
 </footer>
 
 <script src="js/graph.js"></script>
-<script src="js/main.js?v=20261003a"></script>
+<script src="js/main.js?v=audit29"></script>
 <script type="module">
   import { renderLeaderboard, syncProgressFromFirebase } from './js/simulator.js';
 
@@ -435,12 +435,12 @@
     bar.style.cssText = 'max-width:1100px;margin:1.5rem auto 0;padding:.85rem 1.1rem;border:1px solid rgba(220,195,130,.4);' +
       'background:rgba(220,195,130,.10);color:#dcc382;border-radius:10px;font-family:var(--font-mono);' +
       'font-size:.85rem;line-height:1.5;text-align:center';
-    bar.textContent = '⚙ ' + note;
+    bar.dataset.i18n='sim.review'; bar.textContent = window.__i18nDict?.[document.documentElement.lang]?.['sim.review'] || '⚙ ' + note;
     var main = document.querySelector('main') || document.body;
     main.insertBefore(bar, main.firstChild);
 
     document.querySelectorAll('a[href^="game.html?case="]').forEach(function (a) {
-      a.removeAttribute('href');
+      a.removeAttribute('href');a.dataset.i18n='sim.pending';a.textContent=window.__i18nDict?.[document.documentElement.lang]?.['sim.pending']||'На перевірці';
       a.setAttribute('aria-disabled', 'true');
       a.style.opacity = '.45';
       a.style.pointerEvents = 'none';

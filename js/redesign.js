@@ -37,12 +37,6 @@
    new MutationObserver(sync).observe(links,{attributes:true,attributeFilter:['class']});
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');burger.classList.remove('open');burger.focus();}});
  }
- // Honour shared incoming language links without changing simulator keys.
- const requested=new URLSearchParams(location.search).get('lang');
- if(requested==='en'||requested==='uk'){
-   const apply=()=>document.querySelector(`.nav__lang button[data-lang="${requested}"]`)?.click();
-   if(window.__i18nDict)setTimeout(apply,0);else document.addEventListener('langchange',()=>setTimeout(apply,0),{once:true});
- }
  // A searchable index makes the large portfolio accessible in a few keystrokes.
  const searchButton=document.createElement('button');
  searchButton.className='quick-search-button';searchButton.type='button';

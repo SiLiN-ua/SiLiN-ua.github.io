@@ -32,7 +32,8 @@ export function getLang() {
 export function setLang(lang) {
   if (!SUPPORTED.has(lang) || lang === currentLang) return;
   currentLang = lang;
-  try { localStorage.setItem(LANG_KEY, lang); } catch { /* ignore */ }
+  try { localStorage.setItem(LANG_KEY, lang); localStorage.setItem('ys_lang',lang);
+    const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(history.state,'',u); } catch { /* ignore */ }
   for (const fn of listeners) {
     try { fn(lang); } catch (e) { console.warn('[i18n] listener error', e); }
   }
@@ -48,7 +49,7 @@ export function subscribeLang(fn) {
 export async function initI18n() {
   // Restore persisted language selection, if any.
   try {
-    const stored = localStorage.getItem(LANG_KEY);
+    const stored = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ys_lang') || localStorage.getItem(LANG_KEY);
     if (stored && SUPPORTED.has(stored)) currentLang = stored;
   } catch { /* ignore */ }
 

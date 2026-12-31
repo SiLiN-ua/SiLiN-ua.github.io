@@ -1,6 +1,6 @@
 {
   "updated": "2026-07-14",
-  "total_links": 443,
+  "total_links": 436,
   "total_categories": 82,
   "categories": [
     {
@@ -404,14 +404,6 @@
           "description": "This free tool will allow you to find domain names owned by an individual person or company.  Simply enter the email address or name of the person or company to find other domains registered using those same details.",
           "description_uk": "Цей безкоштовний інструмент дозволить вам знаходити доменні імена, що належать фізичній особі або компанії.  Просто введіть адресу електронної пошти або ім 'я особи або компанії, щоб знайти інші домени, зареєстровані з використанням тих самих даних.",
           "description_en": "This free tool will allow you to find domain names owned by an individual person or company.  Simply enter the email address or name of the person or company to find other domains registered using those same details."
-        },
-        {
-          "title": "Skype Resolver | WebResolver",
-          "url": "https://webresolver.nl/tools/resolve",
-          "real_title": "Webresolver.nl - The best Skype Resolver",
-          "description": "Webresolver.nl - Free API, Skype Resolver, Resolver, Email To Skype, Huge Database, Resolve Database, Leaked Databases",
-          "description_uk": "Webresolver.nl - безкоштовний API, Skype Resolver, Resolver, електронної пошти в Skype, Величезна база даних, бази даних, зашифровані бази даних",
-          "description_en": "Webresolver.nl - Free API, Skype Resolver, Resolver, Email To Skype, Huge Database, Resolve Database, Leaked Databases"
         },
         {
           "title": "Поиск по почте компаний",
@@ -1898,14 +1890,6 @@
           "description_en": "Online resource at gsxt.gov.cn."
         },
         {
-          "title": "ICP Databse",
-          "url": "https://www.beianx.cn/",
-          "description": "Онлайн-ресурс на beianx.cn.",
-          "synth_desc": true,
-          "description_uk": "Онлайн-ресурс на beianx.cn.",
-          "description_en": "Online resource at beianx.cn."
-        },
-        {
           "title": "China  Registration | Trademark & Copyright, Patent law firm",
           "url": "https://www.registrationchina.com/",
           "real_title": "Registration China: Company Registration, IP Services, Verification Reports",
@@ -2307,20 +2291,6 @@
           "description_en": "Online resource at jamestown.org."
         },
         {
-          "title": "PLA Terms and Concepts",
-          "url": "https://www.airuniversity.af.edu/LinkClick.aspx?fileticket=fPXsLbsP_Ik%3D&portalid=10",
-          "description": "Онлайн-ресурс на airuniversity.af.edu.",
-          "synth_desc": true,
-          "description_en": "Online resource at airuniversity.af.edu."
-        },
-        {
-          "title": "2022-10-24 PLARF Organization.pdf",
-          "url": "https://www.airuniversity.af.edu/Portals/10/CASI/documents/Research/PLARF/2022-10-24%20PLARF%20Organization.pdf",
-          "description": "Онлайн-ресурс на airuniversity.af.edu.",
-          "synth_desc": true,
-          "description_en": "Online resource at airuniversity.af.edu."
-        },
-        {
           "title": "PLA’s Military Diplomacy: Key Institutions and Personnel - Jamestown",
           "url": "https://jamestown.org/program/managing-the-plas-military-diplomacy-key-institutions-and-personnel/",
           "real_title": "Managing the PLA’s Military Diplomacy: Key Institutions and Personnel - Jamestown",
@@ -2436,14 +2406,6 @@
           "description": "Free search for county public records by Black Book Online.",
           "description_uk": "Безкоштовний пошук загальнодоступних записів округу за допомогою Black Book Online.",
           "description_en": "Free search for county public records by Black Book Online."
-        },
-        {
-          "title": "USA - Biznar",
-          "url": "https://biznar.com/biznar/desktop/en/search.html",
-          "description": "Онлайн-ресурс на biznar.com.",
-          "synth_desc": true,
-          "description_uk": "Онлайн-ресурс на biznar.com.",
-          "description_en": "Online resource at biznar.com."
         }
       ],
       "group": "Реєстри та відкриті джерела",
@@ -2502,13 +2464,6 @@
           "real_title": "腾讯视频-中国领先的在线视频媒体平台，海量高清视频在线观看",
           "description": "腾讯视频官方网站，腾讯视频提供最新热门电视剧、电影、综艺、动漫、纪录片等高清正版视频在线观看。海量独家内容持续更新，涵盖国产剧、美剧、韩剧、院线大片、热门综艺，支持超清流畅播放，尽在腾讯视频，当前热播《百花杀》，支持高清在线观看。",
           "description_en": "Tencent Video — the official site streams licensed HD TV series, films, variety shows, anime and documentaries. Mainland Chinese, US, Korean dramas, box-office hits and trending variety shows, with ultra-HD playback."
-        },
-        {
-          "title": "PandaMetrics – Track Chinese Words WeChat and Weibo",
-          "url": "https://www.pandametrics.com/",
-          "description": "Онлайн-ресурс на pandametrics.com.",
-          "synth_desc": true,
-          "description_en": "Online resource at pandametrics.com."
         }
       ],
       "group": "Реєстри та відкриті джерела",
@@ -4003,14 +3958,6 @@
           "description_en": "OSINT Capture The Flag Events"
         },
         {
-          "title": "Maltego Community OSINT CTF",
-          "url": "https://maltego.ctfd.io/user?",
-          "description": "Онлайн-ресурс на maltego.ctfd.io.",
-          "synth_desc": true,
-          "description_uk": "Онлайн-ресурс на maltego.ctfd.io.",
-          "description_en": "Online resource at maltego.ctfd.io."
-        },
-        {
           "title": "Bellingcat Open Source Challenge",
           "url": "https://challenge.bellingcat.com/",
           "real_title": "Bellingcat Open Source Challenge",
@@ -4252,13 +4199,14 @@
       "title": "Судна",
       "links": [
         {
-          "title": "Реестр кораблей/суднов",
-          "url": "https://www.equasis.org/EquasisWeb/restricted/ShipHistory?fs=ShipInfo",
+          "title": "Equasis",
+          "url": "https://www.equasis.org/EquasisWeb/public/HomePage",
           "real_title": "Equasis - HomePage",
           "description": "Онлайн-ресурс на equasis.org.",
           "synth_desc": true,
           "description_uk": "Онлайн-ресурс на equasis.org.",
-          "description_en": "Online resource at equasis.org."
+          "description_en": "Online resource at equasis.org.",
+          "title_uk": "Equasis · Реєстр суден"
         },
         {
           "title": "База даних кораблів",
