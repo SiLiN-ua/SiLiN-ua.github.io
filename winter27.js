@@ -27,6 +27,12 @@ function paint(){
    c.beginPath();c.ellipse(x,y,2.5,4,i%2?.22:-.22,0,7);c.fill();c.fill()
    c.fillStyle='#fffdea';c.fillRect(x-1,y-2,2,4)
   }
+  for(const [fraction,length] of (w<700?[[.5,19]]:[[.32,27],[.36,13],[.51,35],[.66,19],[.71,30]])){
+   const x=w*fraction,y=sag(x)+length
+   c.shadowBlur=0;c.strokeStyle='#ecca8777';c.beginPath();c.moveTo(x,sag(x));c.lineTo(x,y);c.stroke()
+   c.save();c.translate(x,y);c.rotate(Math.sin(t/1300+x)*.12);c.fillStyle='#ffe1a1';c.shadowColor='#ffae38';c.shadowBlur=11
+   c.beginPath();for(let j=0;j<8;j++){const r=j%2?2:5+length*.13;c.lineTo(Math.cos(j*Math.PI/4)*r*.75,Math.sin(j*Math.PI/4)*r)}c.closePath();c.fill();c.restore()
+  }
   c.shadowBlur=0;c.fillStyle='#effbff'
   if(!quiet)for(const f of flakes){
    f.y=(f.y+dt*(9+f.r*17))%h;f.x=(f.x+w+dt*(4+10*Math.sin(t/1800+f.y/95)))%w
@@ -36,9 +42,15 @@ function paint(){
  }
  draw(performance.now())
 }
+let chosen=saved("language")
 function labels(){
- const en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en'&& !document.querySelector('[data-lang].active')
+ const en=chosen?chosen==='en':document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en'&& !document.querySelector('[data-lang].active')
  const t=(a,b)=>en?b:a
+ card.classList.toggle('quiet',quiet)
+ card.lang=en?'en':'uk'
+ for(const b of card.querySelectorAll('[data-choice]'))b.setAttribute('aria-pressed',String(b.dataset.choice===card.lang))
+ const gift=root.querySelector('.gift')
+ gift.title=gift.ariaLabel=t('Відкрити привітання','Open greeting')
  root.querySelector('h2').textContent=phase==='eve'?t('З прийдешнім Новим роком!','Wishing you a happy New Year!'):t('З Новим роком!','Happy New Year!')
  root.querySelector('p').textContent=t('Нехай у 2027 році вдома частіше збираються всі, кого ви любите. Бажаю нам миру, тепла й добрих звісток.','May 2027 bring everyone you love home more often. Wishing us all peace, warmth and good news.')
  root.querySelector('i').textContent=t('Єгор Селін','Yehor Selin')
@@ -70,9 +82,43 @@ function mount(){
  button:hover{filter:brightness(1.16)}
  @media(max-width:640px){img{height:51vw}.snow{width:32px;height:32px;bottom:10%;right:4px}}
  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:open27 .55s ease-out}@keyframes open27{from{opacity:0;transform:translateY(16px)}}}
- </style><canvas aria-hidden="true"></canvas><button class="snow">❄</button><dialog aria-labelledby="wish"><img alt=""><button class="close">×</button><small>✦　2027　✦</small><h2 id="wish"></h2><p></p><i></i><button class="enter" autofocus></button></dialog>`
+ .gift{position:absolute;right:6px;bottom:calc(14% + 42px);width:36px;height:36px;padding:0;display:grid;place-items:center;color:#ffe6ac;border:1px solid #deb97488;border-radius:50%;background:#091d32dd;box-shadow:0 0 18px #ffbf4824}
+ .language{position:absolute;left:12px;top:12px;display:flex;padding:3px;border-radius:22px;background:#051124ee;border:1px solid #f4ce8677}
+ .language button{font:bold 13px Arial;letter-spacing:1px;background:transparent;border-radius:18px;height:36px;width:46px}
+ .language [aria-pressed=true]{color:#081528;background:#ffe1a4}
+ .scene{position:relative;overflow:hidden}
+ .magic{position:absolute;inset:0;pointer-events:none}
+ .magic span{position:absolute;color:#fff7ce;filter:drop-shadow(0 0 5px gold);font-size:15px;opacity:.65}
+ .magic span:first-child{font-size:25px}
+ dialog{background:radial-gradient(ellipse at 50% 40%,#163553,transparent 62%),linear-gradient(#0f2843,#051322);box-shadow:0 0 0 5px #fcdfa00a,0 16px 100px #000b}
+ small{display:flex;justify-content:center;align-items:center;gap:15px;color:#ffdfa2}
+ small:before,small:after{content:"";width:15%;height:1px;background:linear-gradient(90deg,transparent,#efc881aa)}
+ small:after{transform:rotate(180deg)}
+ .enter{background:linear-gradient(115deg,#efc47b,#fff0c4,#f6ca80);box-shadow:0 4px 25px #feca6024}
+ button:focus:not(:focus-visible){outline:none}
+ @media(max-width:640px){.magic span:first-child{left:72%!important}.gift{bottom:calc(10% + 38px);right:4px;width:32px;height:32px}}
+ @media(prefers-reduced-motion:no-preference){
+ .magic:after{content:"";position:absolute;inset:-100px 0 0;background:radial-gradient(circle at 20% 30%,#fffd 1px,transparent 1.6px) 0 0/73px 100px,radial-gradient(circle at 73% 72%,#fff9 1.3px,transparent 2px) 0 0/119px 100px;animation:fall 6s linear infinite}
+ @keyframes fall{to{transform:translateY(100px)}}
+ .magic span{animation:glint 3.7s ease-in-out infinite}
+ @keyframes glint{0%,65%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3)}80%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
+ }
+ .quiet .magic{display:none}
+ </style><canvas aria-hidden="true"></canvas><button class="snow">❄</button><button class="gift"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C1 8 5 0 9 4L12 8C23 8 19 0 15 4Z"/></svg></button><dialog aria-labelledby="wish"><div class="scene"><img alt=""><div class="magic" aria-hidden="true"></div></div><div class="language"><button data-choice="uk" lang="uk" aria-label="Українська">UA</button><button data-choice="en" lang="en" aria-label="English">EN</button></div><button class="close">×</button><small>✦　2027　✦</small><h2 id="wish"></h2><p></p><i></i><button class="enter" autofocus></button></dialog>`
  canvas=root.querySelector('canvas');card=root.querySelector('dialog')
- card.onclick=e=>{if(e.target===card||e.target.closest('button'))card.close()}
+ root.querySelector('.gift').onclick=()=>{card.querySelector('img').src='winter27.png';card.showModal()}
+ card.onclick=e=>{
+  const choice=e.target.closest('[data-choice]')
+  if(choice){chosen=choice.dataset.choice;saved('language',chosen);labels();return}
+  if(e.target.closest('.close,.enter'))card.close()
+  else if(e.target===card){const r=card.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)card.close()}
+ }
+ const magic=card.querySelector('.magic')
+ for(const [x,y] of [[68,7],[60,40],[75,47],[65,57],[80,69],[57,74],[30,35],[45,14],[15,49],[89,32]]){
+  const star=document.createElement('span');star.textContent='✦'
+  star.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+(x%9)*.4+'s'
+  magic.append(star)
+ }
  card.onkeydown=e=>e.stopPropagation()
  card.onwheel=e=>e.stopPropagation()
  root.querySelector('.snow').onclick=()=>{quiet=!quiet;saved('quiet',quiet?'1':'0');labels();paint()}
