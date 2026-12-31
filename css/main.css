@@ -5712,3 +5712,9 @@ a.article-utils__share:hover { color: #0a66c2; border-color: #0a66c2; }
   .fake__kv-table th { width: 42%; font-size: .68rem; }
   .fake__grid-cells { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 }
+
+@media(max-width:640px){
+ .game-topbar {flex-wrap:wrap;gap:.5rem;padding:.6rem .85rem}
+ .game-topbar__right {flex-wrap:wrap;justify-content:space-between;gap:.45rem;width:100%}
+ .game-topbar .game-exit {letter-spacing:.025em;padding:.4rem;font-size:.72rem}
+}
