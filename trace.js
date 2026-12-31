@@ -17,7 +17,8 @@ try{
   portraitSeen=sessionStorage.getItem('trace.portraitSeen')==='1'
 }catch{}
 let archiveStart=0,page=0,sub=0,elapsed=0,running=false,ac,stamp=performance.now(),tick=0
-const durations=[10,60,28,152,27,16,72,36,24,40]
+const caseSeconds=5
+const durations=[10,6*caseSeconds,28,152,27,16,72,36,24,40]
 const lab=['FBParser','TGParser','Kiriko','UA-War','KagamiID','ThunderTrace']
 const demo=t(['Від огляду профілю Facebook до перевірки зв’язків.','Повідомлення, автори й чати у графі Telegram.','Робоче середовище для перевірки кандидатів і підготовки звіту.','Карта та звіт про повітряні атаки. Архівні знімки.','Пошук за цифровими ідентифікаторами.','Один псевдонім. Пошук на різних платформах.'],['From a Facebook profile overview to relationship checks.','Messages, authors and chats in a Telegram graph.','Candidate research and report drafting.','Air attack map and report. Archived screenshots.','Research by digital identifiers.','One username across multiple platforms.'])
 const books=['ShadowFiles_Vol1','BlueRoom','TheSnowRoom','NineRooms','TheLastRoom','REPUTATION','BehindDigitalTrace']
@@ -120,7 +121,7 @@ function go(i,auto=false,k=i===1?6:0,push=false){
  $('dialog[open]')?.close()
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.body.classList.remove('still')
  seconds=0;rotate=i===1&&!auto&&!reduced.matches
- archiveStart=0;page=(i+titles.length)%titles.length;sub=k;elapsed=page===1?10*Math.max(0,timeline.indexOf(k)):k*({2:4,4:9,6:12}[page]||0);running=auto;panel.hidden=true
+ archiveStart=0;page=(i+titles.length)%titles.length;sub=k;elapsed=page===1?caseSeconds*Math.max(0,timeline.indexOf(k)):k*({2:4,4:9,6:12}[page]||0);running=auto;panel.hidden=true
  if(push)history.pushState(null,'',chapterHash());else history.replaceState(null,'',chapterHash())
  compose();all('nav button').forEach((b,j)=>b.classList.toggle('active',page===j))
  if(ac&&page!==3){const buf=ac.createBuffer(1,ac.sampleRate*.48,ac.sampleRate),a=buf.getChannelData(0);for(let j=0;j<a.length;j++)a[j]=(Math.random()-.5)*Math.sin(j/a.length*Math.PI)*.11
@@ -173,11 +174,11 @@ function time(now){
  const dt=Math.min(.1,(now-stamp)/1000);stamp=now
  if(page===1&&rotate&&!running&&panel.hidden&&!document.hidden&&!stage.querySelector('.link:focus,.link:hover')&&!stage.scrollTop){
   seconds+=dt
-  if(seconds>=10)moveStory(1,false)
+  if(seconds>=caseSeconds)moveStory(1,false)
  }
  if(running&&!document.hidden){
  if(page===3)elapsed=$('.trailer').currentTime;else elapsed+=dt
- let k=page===1?timeline[Math.floor(elapsed/10)]:page===6?Math.floor(elapsed/12):page===2?Math.floor(elapsed/4):page===4?Math.floor(elapsed/9):page>=8?(archiveStart+Math.floor(elapsed/8))%(page===8?archive.certs.length:archive.reviews.length):0
+ let k=page===1?timeline[Math.floor(elapsed/caseSeconds)]:page===6?Math.floor(elapsed/12):page===2?Math.floor(elapsed/4):page===4?Math.floor(elapsed/9):page>=8?(archiveStart+Math.floor(elapsed/8))%(page===8?archive.certs.length:archive.reviews.length):0
  if(page!==3&&elapsed>=durations[page]){if(page===titles.length-1)running=false;else go(page+1,true)}
  else if(k!==sub){sub=k;if(page===1)history.replaceState(null,"",chapterHash());compose()}
  }
