@@ -143,7 +143,7 @@ links[15].textContent=t('Усі рекомендації','All recommendations')
 group(t('Автор','Author'),[11,12,13,14,15,2,16].map(i=>links[i]))
 $('#menu').onclick=()=>{running=false;panel.hidden=!panel.hidden;chapters.forEach((b,i)=>b.classList.toggle('active',i===page));if(!panel.hidden)$('video')?.pause()}
 new MutationObserver(()=>{$('#menu').textContent=panel.hidden?'☰':'×';stage.inert=!panel.hidden;$('footer').inert=!panel.hidden}).observe(panel,{attributes:true,attributeFilter:['hidden']})
-$('#language').textContent=en?'UA':'EN';$('#language').onclick=()=>location.href='Trace-Offline.html?lang='+t('en','uk')+chapterHash()
+$('#language').textContent=en?'UA':'EN';$('#language').onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',t('en','uk'));u.hash=chapterHash();location.assign(u.href)}
 $('#audio').onclick=()=>{if(ac){ac.close();ac=null}else ac=new AudioContext();if(page===3&&$('video'))$('video').muted=!ac;$('#audio').textContent=ac?'◖ ON':'◖ OFF'}
 $('#back').onclick=()=>go(page-1);$('#forward').onclick=()=>go(page+1)
 $('#play').onclick=()=>{if(page===1)rotate=false;if(page===titles.length-1&&elapsed>=durations[page])return go(0,true);running=!running;if(page===1)syncPause();document.body.classList.toggle('still',!running);const v=$('video');if(v){if(running){if(page===3)v.muted=!ac;v.play().catch(()=>{if(v.isConnected)running=false})}else v.pause()}}
