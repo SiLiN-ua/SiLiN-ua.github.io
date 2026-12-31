@@ -171,7 +171,7 @@ stage.ontouchend=e=>{if(!touch)return;const d=touch.clientX-e.changedTouches[0].
 stage.ontouchcancel=()=>touch=null
 function time(now){
  const dt=Math.min(.1,(now-stamp)/1000);stamp=now
- if(page===1&&rotate&&!running&&panel.hidden&&!document.hidden&&!stage.matches(':focus-within')&&!stage.querySelector('.actions:hover')&&!stage.scrollTop){
+ if(page===1&&rotate&&!running&&panel.hidden&&!document.hidden&&!stage.querySelector('.link:focus,.link:hover')&&!stage.scrollTop){
   seconds+=dt
   if(seconds>=10)moveStory(1,false)
  }
