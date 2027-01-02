@@ -7,7 +7,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],en
 document.documentElement.lang=en?'en':'uk'
 try{localStorage.setItem('ys_lang',document.documentElement.lang)}catch{}
 const titles=t(['Слід','Справи','Книги','Все добре','Навчання','Ігри','Розробки','Про мене','Сертифікати','Рекомендації'],['Trace','Cases','Books','Everything Is Fine','Teaching','Games','Projects','About me','Certificates','Recommendations'])
-const url=p=>p+(en?(p.includes('?')?'&':'?')+'lang=en':'')
+const url=p=>en?p.replace(/^[^#]*/,path=>path+(path.includes('?')?'&':'?')+'lang=en'):p
 const link=(p,n)=>'<a class="link" href="'+url(p)+'">'+n+' ↗</a>'
 const btn=(n,id)=>'<button id="'+id+'">'+n+'</button>'
 const stage=$('#stage'),nav=$('nav'),panel=$('aside')
@@ -20,10 +20,28 @@ let archiveStart=0,page=0,sub=0,elapsed=0,running=false,ac,stamp=performance.now
 const caseSeconds=5
 const lab=['FBParser','TGParser','Kiriko','UA-War','KagamiID','ThunderTrace']
 const demo=t(['Від огляду профілю Facebook до перевірки зв’язків.','Повідомлення, автори й чати у графі Telegram.','Робоче середовище для перевірки кандидатів і підготовки звіту.','Карта та звіт про повітряні атаки. Архівні знімки.','Пошук за цифровими ідентифікаторами.','Один псевдонім. Пошук на різних платформах.'],['From a Facebook profile overview to relationship checks.','Messages, authors and chats in a Telegram graph.','Candidate research and report drafting.','Air attack map and report. Archived screenshots.','Research by digital identifiers.','One username across multiple platforms.'])
-const books=['ShadowFiles_Vol1','BlueRoom','TheSnowRoom','NineRooms','TheLastRoom','REPUTATION','BehindDigitalTrace']
-const bookTitles=t(['The Shadow Files','Блакитна кімната','Снігова кімната','Дев’ять кімнат','Остання кімната','REPUTATION','За цифровим слідом'],['The Shadow Files','The Blue Room','The Snow Room','Nine Rooms','The Last Room','REPUTATION','Behind the Digital Trace'])
-const bookDesc=t(['Чотири томи про шлях від першого пошуку до професійного розслідування.','Telegram OSINT. Як перетворити знахідки на перевірений звіт.','Саппоро. Зима. Перша книга трилогії «Файли Ляльковика».','Зачинений бар у Сусукіно. Друга книга трилогії.','Мис Ерімо. Фінал «Файлів Ляльковика».','Сіетл. Звичайна перевірка репутації стає справою приватного детектива.','Мемуар про увагу.'],['Four volumes, from a first search to professional investigation.','Telegram OSINT, from discovery to a verified report.','Winter in Sapporo. The Puppeteer Files begin.','A shuttered bar in Susukino. Book two.','Cape Erimo. The trilogy ends.','A Seattle detective takes a reputation screening assignment.','A memoir about attention.'])
-const cover=n=>'img/uploads/Cover_'+n+'_'+(en&&['EverythingIsFine','BlueRoom','ShadowFiles_Vol1','BehindDigitalTrace'].includes(n)?'EN':'UK')+(n==='BlueRoom'?'.webp':'.png')
+const books=[
+ {slug:'the-shadow-files-vol-1-foundations', theme:0, title:'The Shadow Files', cover:t('img/uploads/Cover_ShadowFiles_Vol1_UK.png','img/uploads/Cover_ShadowFiles_Vol1_EN.png'),
+  desc:t("Фундамент. Як почати пошук за ніком, поштою чи телефоном і перевірити перші знахідки.","Foundations. Start with a username, email address or phone number and learn to verify your first leads.")},
+ {slug:'the-shadow-files-vol-2-cross-platform-attribution', theme:0, title:'The Shadow Files', cover:t('img/uploads/Cover_ShadowFiles_Vol2_UK.png','img/uploads/Cover_ShadowFiles_Vol2_EN.png'),
+  desc:t("Кросплатформна атрибуція. Як перевірити, чи належать профілі в різних мережах одній людині.","Cross-Platform Attribution. How can you tell whether profiles on different platforms belong to the same person?")},
+ {slug:'the-shadow-files-vol-3-hard-targets', theme:0, title:'The Shadow Files', cover:t('img/uploads/Cover_ShadowFiles_Vol3_UK.png','img/uploads/Cover_ShadowFiles_Vol3_EN.png'),
+  desc:t("Важкі цілі. Де шукати сліди видаленого акаунта і як визначити місце зйомки за фото без метаданих.","Hard Targets. Trace a deleted account or locate the scene of a photograph stripped of its metadata.")},
+ {slug:'the-shadow-files-vol-4-the-craft', theme:0, title:'The Shadow Files', cover:t('img/uploads/Cover_ShadowFiles_Vol4_UK.png','img/uploads/Cover_ShadowFiles_Vol4_EN.png'),
+  desc:t("Ремесло. Як узгодити межі розслідування з клієнтом і пояснити, наскільки надійні висновки.","The Craft. Agree the scope of an investigation with a client and explain how much confidence to place in your findings.")},
+ {slug:'the-blue-room', theme:1, title:t("Блакитна кімната","The Blue Room"), cover:t('img/uploads/Cover_BlueRoom_UK.webp','img/uploads/Cover_BlueRoom_EN.webp'),
+  desc:t("Telegram OSINT. Як перетворити знахідки на перевірений звіт.","Telegram OSINT, from discovery to a verified report.")},
+ {slug:'the-snow-room', theme:2, title:t("Снігова кімната","The Snow Room"), cover:t('img/uploads/Cover_TheSnowRoom_UK.png','img/uploads/Cover_TheSnowRoom_UK.png'),
+  desc:t("Саппоро. Зима. Перша книга трилогії «Файли Ляльковика».","Winter in Sapporo. The Puppeteer Files begin.")},
+ {slug:'nine-rooms', theme:3, title:t("Дев’ять кімнат","Nine Rooms"), cover:t('img/uploads/Cover_NineRooms_UK.png','img/uploads/Cover_NineRooms_UK.png'),
+  desc:t("Зачинений бар у Сусукіно. Друга книга трилогії.","A shuttered bar in Susukino. Book two.")},
+ {slug:'the-last-room', theme:4, title:t("Остання кімната","The Last Room"), cover:t('img/uploads/Cover_TheLastRoom_UK.png','img/uploads/Cover_TheLastRoom_UK.png'),
+  desc:t("Мис Ерімо. Фінал «Файлів Ляльковика».","Cape Erimo. The trilogy ends.")},
+ {slug:'reputation', theme:5, title:t("REPUTATION","REPUTATION"), cover:t('img/uploads/Cover_REPUTATION_UK.png','img/uploads/Cover_REPUTATION_UK.png'),
+  desc:t("Сіетл. Звичайна перевірка репутації стає справою приватного детектива.","A Seattle detective takes a reputation screening assignment.")},
+ {slug:'behind-the-digital-trace', theme:6, title:t("За цифровим слідом","Behind the Digital Trace"), cover:t('img/uploads/Cover_BehindDigitalTrace_UK.png','img/uploads/Cover_BehindDigitalTrace_EN.png'),
+  desc:t("Мемуар про увагу.","A memoir about attention.")}
+]
 const tabs=arr=>'<div class="tabs">'+arr.map((n,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===sub)+'">'+n+'</button>').join('')+'</div>'
 const scene=(tag,title,p,actions='',media='')=>media+'<article><small>'+tag+'</small><h1>'+title+'</h1><p>'+p+'</p><div class="actions">'+actions+'</div></article>'
 const photo=i=>'img/uploads/events/dduvs-guest-expert-2026-10-31/dduvs-guest-expert-2026-10-31-0'+i+'.png'
@@ -43,7 +61,7 @@ const stories=[
  [17, "private", "private-accounts-access-layer", "case-private.webp", "Закритий профіль", "Private profile", "ЦИФРОВА ПРИВАТНІСТЬ", "DIGITAL PRIVACY", "Профіль<br><em>закрито.</em>", "A private<br><em>profile.</em>", "Instagram закритий. Пошук за електронною адресою нічого не дав. Першу зачіпку я знайшов у публічній суперечці матері в Threads.", "His Instagram was private. His email address led nowhere. My first lead came from a public argument his mother had joined on Threads."],
  [18, "twins", "twin-candidate-screening", "case-twins.webp", "Близнюки", "Twins", "ПЕРЕВІРКА КАНДИДАТА", "CANDIDATE SCREENING", "Хто був<br><em>на співбесіді?</em>", "Who did we<br><em>interview?</em>", "Компанія вже готувала пропозицію про роботу. Тоді я знайшов архівний запис, який змусив перевірити, чи не проходив співбесіди брат-близнюк кандидата.", "The company was ready to make an offer. Then an archived post made me question whether the candidate’s twin brother had stood in for him."]
 ]
-const durations=[10,stories.length*caseSeconds,28,152,27,16,72,36,24,40]
+const durations=[10,stories.length*caseSeconds,books.length*4,152,27,16,72,36,24,40]
 const timeline=stories.map(x=>x[0])
 const storyFor=k=>stories.find(x=>x[0]===k)||stories[0]
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -100,8 +118,12 @@ function compose(){
  $('#dismiss').onclick=()=>$('dialog').close()
  }
  if(page===2){
- stage.dataset.book=sub
- stage.innerHTML=scene(t('КНИГИ','BOOKS')+'　 /　 '+String(sub+1).padStart(2,'0')+' — 07',bookTitles[sub],bookDesc[sub],'<small class="choose">'+t('Обрати книгу','Choose a book')+'</small>'+tabs(books.map((_,i)=>'0'+(i+1)))+link('books.html',t('Уся бібліотека','Full library')),'<div class="shelf"><div class="book"><img alt="" src="'+cover(books[sub])+'"></div></div>')
+ const book=books[sub],number=i=>String(i+1).padStart(2,'0')
+ stage.dataset.book=book.theme
+ const volume=sub<4?'　 /　 '+t('ТОМ ','VOL. ')+['I','II','III','IV'][sub]:''
+ const controls='<small class="choose">'+t('Обрати книгу','Choose a book')+'</small>'+tabs(books.map((_,i)=>number(i)))
+ const links=link('books.html#book-'+book.slug,t('Переглянути книгу','View book'))+link('books.html',t('Уся бібліотека','Full library'))
+ stage.innerHTML=scene(t('КНИГИ','BOOKS')+'　 /　 '+number(sub)+' — '+books.length+volume,book.title,book.desc,controls+links,'<div class="shelf"><div class="book"><img alt="" src="'+book.cover+'"></div></div>')
  $('.shelf').onpointermove=e=>$('.book').style.transform='rotateY('+((e.clientX/innerWidth-.78)*95-15)+'deg) rotateX('+((.5-e.clientY/innerHeight)*28)+'deg)'
  }
  if(page===4){
@@ -123,6 +145,7 @@ function compose(){
  if(vid){vid.muted=page!==3||running&&!ac;vid.onplay=()=>{if(page===3&&!running)elapsed=vid.currentTime};vid.onpointerdown=()=>running=false;if(page===3){vid.ontimeupdate=()=>elapsed=vid.currentTime;vid.onended=()=>{if(running)go(4,true)}}}
 }
 function chapterHash(){
+ if(page===2&&sub)return '#3/'+books[sub].slug
  return page===1&&sub!==6?'#2/'+storyFor(sub)[1]:'#'+(page+1)
 }
 function go(i,auto=false,k=i===1?6:0,push=false){
@@ -188,7 +211,7 @@ function time(now){
  if(page===3)elapsed=$('.trailer').currentTime;else elapsed+=dt
  let k=page===1?timeline[Math.floor(elapsed/caseSeconds)]:page===6?Math.floor(elapsed/12):page===2?Math.floor(elapsed/4):page===4?Math.floor(elapsed/9):page>=8?(archiveStart+Math.floor(elapsed/8))%(page===8?archive.certs.length:archive.reviews.length):0
  if(page!==3&&elapsed>=durations[page]){if(page===titles.length-1)running=false;else go(page+1,true)}
- else if(k!==sub){sub=k;if(page===1)history.replaceState(null,"",chapterHash());compose()}
+ else if(k!==sub){sub=k;if(page===1||page===2)history.replaceState(null,"",chapterHash());compose()}
  }
  if(page===3)$('#hold').hidden=!running
  $('#play').textContent=running?'Ⅱ':'▶'
@@ -199,7 +222,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.body.classList
 function followAddress(){
  const [num,slug]=location.hash.slice(1).split('/')
  const chapter=Number(num)
- const k=chapter===2?(stories.find(x=>x[1]===slug)?.[0]??6):0
+ const k=chapter===2?(stories.find(x=>x[1]===slug)?.[0]??6):chapter===3?Math.max(0,books.findIndex(book=>book.slug===slug)):0
  go(Number.isInteger(chapter)&&chapter>=1&&chapter<=titles.length?chapter-1:0,false,k)
 
 }
